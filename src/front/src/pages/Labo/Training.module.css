@@ -1,0 +1,109 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.chart {
+  position: relative;
+  min-width: 0;
+}
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  overflow: visible;
+}
+.grid {
+  stroke: var(--ink);
+  stroke-opacity: 0.16;
+  stroke-width: 2;
+  stroke-dasharray: 2 7;
+  stroke-linecap: round;
+}
+.tick {
+  font-family: var(--f-text);
+  font-size: 15px;
+  fill: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.axisL,
+.axisE {
+  font-family: var(--f-text);
+  font-weight: 700;
+  font-size: 15px;
+}
+.axisL { fill: var(--pinn-deep); }
+.axisE { fill: var(--ink); }
+.area {
+  fill: var(--heat-soft);
+  fill-opacity: 0.85;
+  stroke: var(--heat);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.pass line {
+  stroke: var(--ef-deep);
+  stroke-width: 2.5;
+  stroke-dasharray: 8 7;
+  stroke-linecap: round;
+}
+.pass text,
+.fail text {
+  font-family: var(--f-hand);
+  font-weight: 700;
+  font-size: 17px;
+}
+.pass text { fill: var(--ef-deep); }
+.fail text { fill: var(--tumour-deep); }
+.cursorLine {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 6;
+  stroke-linecap: round;
+}
+.eDot {
+  fill: var(--heat);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+/* Le personnage PINN qui suit le curseur (positionné en px, 1:1 avec le SVG). */
+.char {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  transition: transform 0.12s var(--ease-out);
+}
+.charInner {
+  position: absolute;
+  left: -23px;
+  top: -40px;
+  display: block;
+  transition: rotate 0.3s var(--ease-out);
+}
+.bubble {
+  position: absolute;
+  left: 18px;
+  top: -104px;
+  white-space: nowrap;
+  font-size: 1rem;
+}
+.readout {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 1rem;
+  max-width: 62em;
+}
+.readout p {
+  max-width: none;
+}
+.dim {
+  color: var(--ink-soft);
+  font-size: var(--fs-small);
+}

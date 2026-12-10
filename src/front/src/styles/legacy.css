@@ -1,0 +1,89 @@
+/*
+ * PONT DE MIGRATION v1 → v2 (temporaire).
+ * Les pages n'ont pas encore été restylées : ces alias gardent leurs anciennes
+ * variables et utilitaires lisibles sur le nouveau fond clair. Chaque page
+ * remplace ces noms par les tokens v2 (tokens.css) pendant son restyle ; une
+ * fois `grep -rnE "var\(--(ink-[0-3]|bone-|line\b|urca|heat-[0-6]|algo-|font-|fs-mono|fs-micro|glow)|u-mono-label|u-big-num|u-container" src/pages`
+ * vide, supprimer ce fichier et son import dans global.css.
+ */
+:root {
+  --ink-0: var(--paper);
+  --ink-1: var(--paper);
+  --ink-2: var(--white);
+  --ink-3: var(--cell-bg);
+  --line: rgb(36 26 51 / 0.28);
+  --bone-0: var(--ink);
+  --bone-1: var(--ink-soft);
+  --bone-2: var(--ink-soft);
+  --urca: var(--sun);
+  --urca-hi: var(--ink);
+  --heat-0: var(--cell-bg);
+  --heat-1: var(--cell-0);
+  --heat-2: var(--cell-half);
+  --heat-3: var(--tumour);
+  --heat-4: var(--heat);
+  --heat-5: var(--heat-soft);
+  --heat-6: var(--sun);
+  --bronze-0: var(--ink);
+  --bronze-1: var(--ink-soft);
+  --algo-fd: var(--df);
+  --algo-fem: var(--ef);
+  --algo-pinn: var(--pinn);
+  --ok: var(--ef-deep);
+  --void: var(--ink-soft);
+  --hatch: var(--hatch-ink);
+  --glow-heat: none;
+  --font-display: var(--f-display);
+  --font-ui: var(--f-text);
+  --font-mono: var(--f-text);
+  --fs-h1: var(--fs-h2);
+  --fs-big-num: var(--fs-num-xl);
+  --fs-mono: var(--fs-small);
+  --fs-micro: var(--fs-small);
+  --lh-small: 1.4;
+  --content-max: var(--wrap-max);
+  --gutter: 24px;
+  --page-margin: var(--wrap-pad);
+  --r-0: 0;
+  --r-1: var(--r-chip);
+  --r-2: var(--r-btn);
+  --r-pill: 999px;
+  --ease-inout: var(--ease-io);
+  --ease-scan: var(--ease-io);
+  --d-micro: var(--d-press);
+  --d-short: var(--d-small);
+  --d-med: var(--d-ui);
+  --d-long: var(--d-draw);
+  --d-epic: var(--d-data);
+  --z-nav: var(--z-topbar);
+  --z-embers: var(--z-puffs);
+  --z-banner: var(--z-note);
+  --z-curtain: var(--z-wipe);
+  /* La TopBar n'est plus fixe : plus de marge à réserver. */
+  --nav-h: 0px;
+  --nav-offset: var(--s-5);
+  --nav-bottom-offset: 0px;
+}
+
+.u-mono-label {
+  font-family: var(--f-text);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.u-big-num,
+.u-display {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 80, 'opsz' 72;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.95;
+}
+.u-big-num { font-size: var(--fs-num-xl); }
+.u-container {
+  width: 100%;
+  max-width: calc(var(--wrap-max) + 2 * var(--wrap-pad));
+  margin-inline: auto;
+  padding-inline: var(--wrap-pad);
+}

@@ -1,0 +1,358 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hackathon-urca-2026/front/data/schema.json",
+  "title": "ResultsFile",
+  "description": "Contrat de données Hackathon URCA 2026 (empreinte carbone des calculs, Fisher-KPP). Racine = results.json ; les autres fichiers sont décrits dans $defs (FieldsFile, TrainingFile, EquivalentsFile). Énergies en joules nets (repos soustrait) par exécution ; durées en s ; CO2 en g ; intensité carbone en gCO2eq/kWh.",
+  "type": "object",
+  "required": ["schemaVersion", "meta", "problem", "protocol", "hardware", "algorithms", "runs"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "type": "string", "pattern": "^1\\.\\d+\\.\\d+$" },
+    "meta": {
+      "type": "object",
+      "required": ["generatedAt", "isMock", "generator"],
+      "properties": {
+        "generatedAt": { "type": "string" },
+        "isMock": { "type": "boolean" },
+        "generator": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "problem": {
+      "type": "object",
+      "required": ["equation", "domain", "D", "rho", "T", "sigma", "A", "boundary", "reference", "validityThreshold"],
+      "properties": {
+        "equation": { "const": "fisher-kpp" },
+        "domain": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
+        "D": { "type": "number" },
+        "rho": { "type": "number" },
+        "T": { "type": "number" },
+        "sigma": { "type": "number" },
+        "A": { "type": "number" },
+        "boundary": { "const": "dirichlet-0" },
+        "reference": {
+          "type": "object",
+          "required": ["algo", "variant", "n", "nt", "controlPoints"],
+          "properties": {
+            "algo": { "$ref": "#/$defs/AlgoId" },
+            "variant": { "type": "string" },
+            "n": { "type": "integer" },
+            "nt": { "type": "integer" },
+            "controlPoints": { "type": "integer" }
+          }
+        },
+        "validityThreshold": { "type": "number", "exclusiveMinimum": 0 },
+        "sanity": {
+          "type": "object",
+          "properties": {
+            "maxU": { "type": "number" },
+            "radius": { "type": "number" },
+            "boundaryMaxU": { "type": "number" }
+          }
+        }
+      }
+    },
+    "protocol": {
+      "type": "object",
+      "required": ["repetitions", "aggregate", "threads", "seed", "idleSubtracted", "codecarbon", "jouleProfiler", "configMode", "grids", "timeSteps"],
+      "properties": {
+        "repetitions": { "type": "integer", "minimum": 1 },
+        "aggregate": { "const": "median" },
+        "threads": { "type": "integer" },
+        "seed": { "type": "integer" },
+        "idleSubtracted": { "type": "boolean" },
+        "codecarbon": {
+          "type": "object",
+          "required": ["measurePowerSecs", "trackingMode", "offline", "countryIsoCode", "carbonIntensity", "carbonIntensitySource"],
+          "properties": {
+            "version": { "type": "string" },
+            "measurePowerSecs": { "type": "number" },
+            "trackingMode": { "enum": ["machine", "process"] },
+            "offline": { "type": "boolean" },
+            "countryIsoCode": { "type": "string" },
+            "carbonIntensity": { "type": "number", "description": "gCO2eq/kWh" },
+            "carbonIntensitySource": { "type": "string" }
+          }
+        },
+        "jouleProfiler": {
+          "type": "object",
+          "required": ["backend", "raplDomains"],
+          "properties": {
+            "version": { "type": "string" },
+            "backend": { "enum": ["perf", "powercap"] },
+            "raplDomains": { "type": "array", "items": { "type": "string" } },
+            "tokenPattern": { "type": "string" }
+          }
+        },
+        "configMode": { "enum": ["pairs", "full"] },
+        "grids": { "type": "array", "items": { "type": "integer" } },
+        "timeSteps": { "type": "array", "items": { "type": "integer" } }
+      }
+    },
+    "hardware": {
+      "type": "object",
+      "required": ["cpuModel", "physicalCores", "logicalCpus", "ramGb", "os", "gpu"],
+      "properties": {
+        "hostname": { "type": "string" },
+        "cpuModel": { "type": "string" },
+        "physicalCores": { "type": "integer" },
+        "logicalCpus": { "type": "integer" },
+        "ramGb": { "type": "number" },
+        "os": { "type": "string" },
+        "pythonVersion": { "type": "string" },
+        "gpu": { "type": ["string", "null"] }
+      }
+    },
+    "algorithms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "method", "variants"],
+        "properties": {
+          "id": { "$ref": "#/$defs/AlgoId" },
+          "name": { "type": "string" },
+          "method": { "type": "string" },
+          "variants": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "label", "role"],
+              "properties": {
+                "id": { "type": "string" },
+                "label": { "type": "string" },
+                "role": { "enum": ["baseline", "optimized", "size"] },
+                "description": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "runs": { "type": "array", "items": { "$ref": "#/$defs/Run" } },
+    "files": {
+      "type": "object",
+      "properties": {
+        "fields": { "type": "string" },
+        "training": { "type": "string" },
+        "equivalents": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "AlgoId": { "enum": ["algo1", "algo2", "algo3"] },
+    "ComponentId": { "enum": ["cpu", "ram", "gpu", "package", "core", "uncore", "dram", "psys"] },
+    "Stat": {
+      "type": "object",
+      "required": ["median", "min", "max"],
+      "properties": {
+        "median": { "type": "number" },
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "values": { "type": "array", "items": { "type": "number" } }
+      }
+    },
+    "ComponentEnergy": {
+      "type": "object",
+      "required": ["netJ"],
+      "properties": {
+        "netJ": { "$ref": "#/$defs/Stat" },
+        "rawJ": { "$ref": "#/$defs/Stat" },
+        "modeled": { "type": "boolean" }
+      }
+    },
+    "ToolMeasurement": {
+      "type": "object",
+      "required": ["totalJ", "components", "co2G"],
+      "properties": {
+        "totalJ": { "$ref": "#/$defs/Stat" },
+        "rawTotalJ": { "$ref": "#/$defs/Stat" },
+        "idlePowerW": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/ComponentId" },
+          "additionalProperties": { "type": "number" }
+        },
+        "components": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/ComponentId" },
+          "additionalProperties": { "$ref": "#/$defs/ComponentEnergy" }
+        },
+        "meanPowerW": { "type": "number" },
+        "co2G": { "$ref": "#/$defs/Stat" }
+      }
+    },
+    "PinnParams": {
+      "type": "object",
+      "required": ["hiddenLayers", "activation", "parameters", "iterations", "optimizer", "learningRate", "collocationPoints"],
+      "properties": {
+        "hiddenLayers": { "type": "array", "items": { "type": "integer" } },
+        "activation": { "type": "string" },
+        "parameters": { "type": "integer" },
+        "iterations": { "type": "integer" },
+        "optimizer": { "type": "string" },
+        "learningRate": { "type": "number" },
+        "collocationPoints": { "type": "integer" },
+        "inferencePoints": { "type": "integer" }
+      }
+    },
+    "Run": {
+      "type": "object",
+      "required": ["id", "algo", "variant", "phase", "params", "repetitions", "loopCount", "durationS", "validation", "energy"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "algo": { "$ref": "#/$defs/AlgoId" },
+        "variant": { "type": "string" },
+        "phase": { "enum": ["solve", "train", "infer"] },
+        "params": {
+          "type": "object",
+          "required": ["n", "nt"],
+          "properties": {
+            "n": { "type": ["integer", "null"] },
+            "nt": { "type": ["integer", "null"] },
+            "dofs": { "type": ["integer", "null"] },
+            "pinn": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/PinnParams" }] }
+          }
+        },
+        "repetitions": { "type": "integer", "minimum": 1 },
+        "loopCount": { "type": "integer", "minimum": 1 },
+        "durationS": { "$ref": "#/$defs/Stat" },
+        "validation": {
+          "type": "object",
+          "required": ["errorL2Rel", "threshold", "valid"],
+          "properties": {
+            "errorL2Rel": { "type": "number", "minimum": 0 },
+            "threshold": { "type": "number" },
+            "valid": { "type": "boolean" },
+            "reason": { "type": "string" },
+            "isReference": { "type": "boolean" }
+          }
+        },
+        "energy": {
+          "type": "object",
+          "minProperties": 1,
+          "properties": {
+            "codecarbon": { "$ref": "#/$defs/ToolMeasurement" },
+            "jouleProfiler": { "$ref": "#/$defs/ToolMeasurement" }
+          },
+          "additionalProperties": false
+        },
+        "trainingRunId": { "type": "string" },
+        "carbonIntensity": { "type": "number" },
+        "timestamp": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "FieldsFile": {
+      "type": "object",
+      "required": ["schemaVersion", "series"],
+      "properties": {
+        "$schema": { "type": "string" },
+        "schemaVersion": { "type": "string" },
+        "series": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "algo", "variant", "label", "role", "size", "frames"],
+            "properties": {
+              "id": { "type": "string" },
+              "runId": { "type": "string" },
+              "algo": { "$ref": "#/$defs/AlgoId" },
+              "variant": { "type": "string" },
+              "label": { "type": "string" },
+              "role": { "enum": ["reference", "run"] },
+              "size": { "type": "integer", "minimum": 2 },
+              "errorL2Rel": { "type": "number" },
+              "frames": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": ["t", "max", "data"],
+                  "properties": {
+                    "t": { "type": "number" },
+                    "max": { "type": "number" },
+                    "data": { "type": "array", "items": { "type": "number" }, "description": "size*size valeurs, data[j*size+i] = u(i/(size-1), j/(size-1))" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "TrainingFile": {
+      "type": "object",
+      "required": ["schemaVersion", "curves"],
+      "properties": {
+        "$schema": { "type": "string" },
+        "schemaVersion": { "type": "string" },
+        "curves": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["runId", "variant", "label", "energyTool", "points"],
+            "properties": {
+              "runId": { "type": "string" },
+              "variant": { "type": "string" },
+              "label": { "type": "string" },
+              "energyTool": { "enum": ["codecarbon", "jouleProfiler"] },
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["iter", "loss", "timeS", "energyJ"],
+                  "properties": {
+                    "iter": { "type": "integer" },
+                    "loss": { "type": "number" },
+                    "timeS": { "type": "number" },
+                    "energyJ": { "type": "number" },
+                    "errorL2Rel": { "type": "number" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "EquivalentsFile": {
+      "type": "object",
+      "required": ["schemaVersion", "equivalents", "carbonIntensities"],
+      "properties": {
+        "$schema": { "type": "string" },
+        "schemaVersion": { "type": "string" },
+        "equivalents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "labelPlural", "basis", "source"],
+            "properties": {
+              "id": { "type": "string" },
+              "label": { "type": "string" },
+              "labelPlural": { "type": "string" },
+              "basis": { "enum": ["energy", "co2"] },
+              "joules": { "type": "number" },
+              "gramsCo2": { "type": "number" },
+              "source": { "type": "string" },
+              "url": { "type": "string" }
+            }
+          }
+        },
+        "carbonIntensities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "value", "source"],
+            "properties": {
+              "id": { "type": "string" },
+              "label": { "type": "string" },
+              "value": { "type": "number" },
+              "year": { "type": "integer" },
+              "source": { "type": "string" },
+              "url": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

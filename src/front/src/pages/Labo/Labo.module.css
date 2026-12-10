@@ -1,0 +1,165 @@
+.page {
+  position: relative;
+}
+
+/* Lèvre rose (prolonge la barre du haut) qui ondule dans le ciel du Labo. */
+.lip {
+  position: relative;
+  height: var(--edge-h);
+  z-index: 1;
+}
+
+/* ---- Aplat ciel : le banc d'essai ---- */
+.bench {
+  padding: 26px 0 calc(var(--edge-h) + 92px);
+}
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 820px;
+  margin-bottom: 40px;
+}
+.h1 {
+  font-size: var(--fs-h2);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'wdth' 85, 'opsz' 72;
+}
+.lede {
+  max-width: 34em;
+}
+.unknown {
+  grid-column: 1 / -1;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  background: var(--paper);
+  border: 3px dashed var(--ink);
+  border-radius: var(--r-chip);
+  padding: 8px 12px;
+  justify-self: start;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr) 404px;
+  gap: 40px 40px;
+  align-items: start;
+}
+.rail {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  min-width: 0;
+}
+.viewerCol,
+.sheetCol {
+  min-width: 0;
+}
+.viewerCol {
+  padding-top: 2px;
+}
+
+@media (max-width: 1240px) {
+  .grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+  .sheetCol {
+    grid-column: 1 / -1;
+    max-width: 560px;
+    justify-self: end;
+    width: 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .bench {
+    padding: 8px 0 calc(var(--edge-h) + 56px);
+  }
+  .intro {
+    margin-bottom: 28px;
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+  .sheetCol {
+    max-width: none;
+  }
+  .rail {
+    gap: 22px;
+    align-items: flex-start;
+  }
+}
+
+/* ---- Aplat papier : entraînement + mesures ---- */
+.paperField {
+  position: relative;
+  padding: 84px 0 calc(var(--edge-h) + 64px);
+}
+.trainingWrap {
+  margin-bottom: 110px;
+}
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.rowHead {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 16px 48px;
+  align-items: end;
+}
+.muted {
+  color: var(--ink-soft);
+}
+@media (max-width: 900px) {
+  .paperField {
+    padding: 56px 0 calc(var(--edge-h) + 70px);
+  }
+  .trainingWrap {
+    margin-bottom: 72px;
+  }
+  .rowHead {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Feuille du bas (mobile) ---- */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-sticky);
+  background: rgb(36 26 51 / 0.42);
+}
+.bottomSheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: calc(var(--z-sticky) + 1);
+  background: var(--paper);
+}
+.sheetScroll {
+  max-height: 78dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 16px 32px;
+}
+.sheetBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.sheetTitle {
+  font-size: var(--fs-h3);
+}
+
+/* Téléphone : le patch qui pousse passe avant les réglages, le premier écran vit. */
+@media (max-width: 700px) {
+  .viewerCol { order: -1; }
+}

@@ -1,0 +1,13 @@
+# Front « Deux chaleurs » — http://localhost:8080
+# Les mesures déposées dans ./results apparaissent sous /data/ (rafraîchir la page).
+# ./results sans results.json => le front affiche le mock embarqué (/data-mock/).
+services:
+  front:
+    build:
+      context: ./src/front
+    image: hackathon-urca-2026-front:latest
+    ports:
+      - "${FRONT_PORT:-8080}:80"
+    volumes:
+      - ./results:/usr/share/nginx/html/data:ro
+    restart: unless-stopped

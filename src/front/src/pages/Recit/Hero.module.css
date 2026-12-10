@@ -1,0 +1,308 @@
+.hero {
+  padding: 22px 0 56px;
+  overflow-x: clip;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 40px;
+  align-items: center;
+}
+
+/* ---- Titre ---------------------------------------------------------------- */
+
+.title {
+  margin: 0;
+  color: var(--ink);
+}
+.line {
+  display: block;
+}
+.word {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  margin-right: 0.22em;
+}
+.word:last-child {
+  margin-right: 0;
+}
+
+.hot {
+  position: relative;
+  display: inline-block;
+}
+.steam {
+  position: absolute;
+  top: -0.1em;
+  right: -0.75em;
+  width: 0.7em;
+  height: 0.9em;
+  pointer-events: none;
+}
+.steam i {
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  width: 0.26em;
+  height: 0.26em;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  transform: scale(0);
+  animation: wisp 2.4s var(--ease-out) infinite;
+}
+.steam i:nth-child(2) {
+  left: 40%;
+  width: 0.34em;
+  height: 0.34em;
+  animation-delay: 0.8s;
+}
+.steam i:nth-child(3) {
+  left: 20%;
+  width: 0.2em;
+  height: 0.2em;
+  animation-delay: 1.6s;
+}
+/* Pas de fondu (le gris ferait sablier) : la bouffée gonfle, monte un peu, se dégonfle. */
+@keyframes wisp {
+  0% { transform: translate(0, 12px) scale(0); }
+  25% { transform: translate(2px, 0) scale(0.9); }
+  80% { transform: translate(8px, -20px) scale(1.1); }
+  100% { transform: translate(10px, -26px) scale(0); }
+}
+
+.lede {
+  margin: 30px 0 32px;
+  color: var(--ink);
+}
+.lede strong {
+  font-weight: 700;
+}
+.circleHost {
+  display: inline-block;
+  border-radius: 8px;
+}
+.circleHost svg,
+.hot svg {
+  max-width: none;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  flex-wrap: wrap;
+}
+
+/* ---- Scène ---------------------------------------------------------------- */
+
+.stage {
+  position: relative;
+  height: 620px;
+}
+.patchSlot {
+  position: absolute;
+  right: 0;
+  top: 10px;
+  width: min(560px, 100%);
+  aspect-ratio: 1;
+}
+.patch {
+  width: 100%;
+  height: 100%;
+}
+
+.cable {
+  position: absolute;
+  left: 150px;
+  bottom: 40px;
+  width: 260px;
+  height: 120px;
+  z-index: 2;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.machine {
+  position: absolute;
+  left: -10px;
+  bottom: -6px;
+  width: 230px;
+  z-index: 3;
+}
+.machineSvg {
+  display: block;
+  width: 100% !important;
+}
+
+.n1 {
+  position: absolute;
+  left: 0;
+  top: 70px;
+  z-index: 4;
+}
+.n1Bubble {
+  font-weight: 700;
+  font-size: 1.1875rem;
+  line-height: 1.15;
+  padding: 8px 14px;
+  border-radius: 16px;
+}
+.n1Arrow {
+  position: absolute;
+  right: -34px;
+  top: 64px;
+}
+
+.n2 {
+  position: absolute;
+  right: -24px;
+  bottom: -8px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  font-family: var(--f-hand);
+  text-align: right;
+}
+.n2Chip {
+  font-family: var(--f-hand);
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+.n2Sub {
+  font-size: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ---- Mouvement réduit : image fixe à t = 3 ------------------------------- */
+
+.stepper {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-weight: 700;
+}
+.stepBtn {
+  min-width: 56px;
+  min-height: 44px;
+  font: inherit;
+  font-weight: 700;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: var(--r-btn);
+  box-shadow: var(--shadow-1);
+  color: var(--ink);
+  cursor: pointer;
+}
+.stepBtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.stepCost {
+  flex-basis: 100%;
+  text-align: right;
+  color: var(--ink-soft);
+}
+
+/* ---- Écrans moyens -------------------------------------------------------- */
+
+@media (max-width: 1180px) {
+  .stage {
+    height: 540px;
+  }
+  .patchSlot {
+    width: min(480px, 100%);
+  }
+  .machine {
+    width: 190px;
+  }
+  .n2 {
+    right: 0;
+    bottom: 0;
+  }
+}
+
+/* ---- Mobile (DESIGN §7.1 : titre, scène 330 px, chapeau, boutons) --------- */
+
+@media (max-width: 900px) {
+  .hero {
+    padding: 14px 0 48px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .text {
+    display: contents;
+  }
+  .title {
+    order: 1;
+    font-size: 3.375rem;
+  }
+  .stage {
+    order: 2;
+    height: 330px;
+    margin-top: 26px;
+  }
+  .lede {
+    order: 3;
+    font-size: 1.125rem;
+    margin: 20px 0 22px;
+  }
+  .actions {
+    order: 4;
+  }
+  .stepper {
+    order: 5;
+    grid-column: 1;
+    justify-content: flex-start;
+    margin-top: 22px;
+  }
+  .stepCost {
+    text-align: left;
+  }
+  .patchSlot {
+    width: 300px;
+    right: 4px;
+    top: 0;
+  }
+  .patch {
+    border-radius: 40px;
+  }
+  .machine {
+    width: 118px;
+    left: -4px;
+    bottom: -4px;
+  }
+  .cable,
+  .n2,
+  .steam,
+  .n1Arrow {
+    display: none;
+  }
+  .n1 {
+    left: auto;
+    right: -4px;
+    top: -18px;
+  }
+  .n1Bubble {
+    font-size: 0.875rem;
+    padding: 5px 9px;
+  }
+}
+
+@media (max-width: 360px) {
+  .title {
+    font-size: 2.9rem;
+  }
+  .patchSlot {
+    width: 270px;
+  }
+}

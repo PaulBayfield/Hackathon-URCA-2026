@@ -1,0 +1,31 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.root[data-disabled] .grid { opacity: 0.45; }
+.grid {
+  display: grid;
+  gap: 8px 8px;
+  align-items: center;
+  justify-items: center;
+  padding-bottom: 4px;
+}
+.head,
+.corner {
+  font-size: var(--fs-small);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  padding-right: 4px;
+}
+.corner { color: var(--ink-soft); font-weight: 400; }
+.all b {
+  font-family: var(--f-text) !important;
+  font-size: 1rem !important;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  padding: 0 6px;
+}

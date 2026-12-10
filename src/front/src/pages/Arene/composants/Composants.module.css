@@ -1,0 +1,48 @@
+/* Suivie de #taille sur le même aplat : pas de vague, moins d'espace en bas. */
+.notLast {
+  padding-bottom: 40px !important;
+}
+.body {
+  display: grid;
+  gap: 22px;
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+}
+.context {
+  font-weight: 700;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-small);
+  color: var(--ink-soft);
+}
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.foot {
+  font-size: var(--fs-small);
+  color: var(--ink-soft);
+}
+.finding {
+  white-space: normal;
+  max-width: 44ch;
+  margin-left: 260px;
+}
+.none {
+  color: var(--ink-soft);
+}
+@media (max-width: 900px) {
+  .finding { margin-left: 0; }
+}

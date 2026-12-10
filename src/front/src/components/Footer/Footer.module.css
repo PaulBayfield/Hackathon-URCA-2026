@@ -1,0 +1,56 @@
+.footer {
+  position: relative;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 40px 0 34px;
+  font-size: 1rem;
+  overflow-x: visible !important;
+}
+.footer a {
+  color: var(--sun);
+  text-decoration-color: var(--sun);
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.3fr) auto;
+  gap: 40px;
+  align-items: start;
+}
+.brand { display: grid; gap: 14px; }
+.logo { height: auto; }
+.team { color: var(--paper); }
+.links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+  font-size: var(--fs-small);
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+.toggle {
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px solid var(--paper);
+  border-radius: 12px;
+  padding: 6px 12px;
+  font-weight: 700;
+  font-size: var(--fs-small);
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--sun);
+  transition: transform var(--d-press) var(--ease-out), box-shadow var(--d-press) var(--ease-out);
+}
+.toggle:active { transform: translate(3px, 3px); box-shadow: none; }
+.footer :focus-visible { outline-color: var(--sun); }
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr; gap: 28px; }
+}

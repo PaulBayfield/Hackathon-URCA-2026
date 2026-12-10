@@ -1,0 +1,87 @@
+.root {
+  position: relative;
+}
+.rows {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.row {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr) 120px;
+  align-items: center;
+  gap: 18px;
+}
+.row + .row:not([data-cont]) {
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 3px dashed rgb(36 26 51 / 0.18);
+}
+.label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.labelText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.track {
+  position: relative;
+  min-width: 0;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+}
+.svg {
+  overflow: visible;
+  max-width: none;
+}
+.seg {
+  cursor: default;
+}
+.segText {
+  font-family: var(--f-text);
+  font-weight: 700;
+  font-size: 15px;
+  fill: var(--ink);
+  pointer-events: none;
+}
+.empty {
+  font-size: var(--fs-small);
+  color: var(--ink-soft);
+}
+.total {
+  text-align: right;
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  font-variation-settings: 'wdth' 80;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.tip {
+  display: grid;
+  gap: 2px;
+}
+.swatch {
+  flex: none;
+  display: inline-block;
+}
+
+@media (max-width: 900px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px;
+  }
+  .label { grid-column: 1; }
+  .total { grid-column: 2; grid-row: 1; font-size: 1.0625rem; }
+  .track { grid-column: 1 / -1; }
+}

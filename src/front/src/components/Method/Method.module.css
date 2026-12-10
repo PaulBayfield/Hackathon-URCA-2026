@@ -1,0 +1,111 @@
+.badge {
+  flex: none;
+  overflow: visible;
+  animation: u-bob 3.4s var(--ease-io) infinite;
+}
+.badge[data-still] { animation: none; }
+/* Chaque méthode travaille à sa façon : la grille se balaie, le maillage pulse, les nœuds s'allument. */
+.sweep {
+  opacity: 0.45;
+  animation: badge-sweep 1.8s var(--ease-io) infinite alternate;
+}
+@keyframes badge-sweep {
+  from { transform: translateX(0); }
+  to { transform: translateX(35px); }
+}
+.mesh {
+  animation: badge-mesh 1.6s var(--ease-io) infinite;
+}
+@keyframes badge-mesh {
+  0%, 100% { opacity: 0.25; stroke-width: 1.5; }
+  50% { opacity: 0.9; stroke-width: 2.5; }
+}
+.node {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: badge-node 1.2s var(--ease-io) infinite;
+}
+@keyframes badge-node {
+  0%, 100% { fill: #fff; transform: scale(1); }
+  50% { transform: scale(1.5); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sweep, .mesh, .node { animation: none; }
+}
+
+.char {
+  overflow: visible;
+  flex: none;
+}
+.char[data-pose='idle'] .body,
+.char[data-pose='think'] .body {
+  animation: u-bob 3.4s var(--ease-io) infinite;
+  animation-delay: inherit;
+}
+.char[data-pose='run'] .body {
+  animation: hop 0.36s var(--ease-io) infinite alternate;
+}
+@keyframes hop {
+  from { transform: translateY(0); }
+  to { transform: translateY(-6px); }
+}
+.footA,
+.footB {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: step 0.36s var(--ease-io) infinite alternate;
+}
+.footB { animation-direction: alternate-reverse; }
+@keyframes step {
+  from { transform: rotate(-10deg); }
+  to { transform: rotate(10deg); }
+}
+
+/* DF : lignes de grille qui s'allument l'une après l'autre */
+.scan { opacity: 0.35; }
+.char[data-working] .scan {
+  animation: scan 1.8s steps(1) infinite;
+}
+@keyframes scan {
+  0%, 100% { opacity: 0.35; }
+  10% { opacity: 1; stroke: #FFD23F; }
+}
+/* EF : arêtes qui pulsent par groupes */
+.mesh { opacity: 0.55; }
+.char[data-working] .mesh {
+  animation: remesh 1.5s var(--ease-io) infinite;
+}
+@keyframes remesh {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+/* PINN : nœuds qui pulsent en vague */
+.node {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.char[data-working] .node {
+  animation: node 1.6s var(--ease-io) infinite;
+}
+@keyframes node {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.35); fill: #fff; }
+}
+.char[data-pose='think'] .cap {
+  transform: translate(150px, 22px) rotate(4deg);
+}
+
+.ground {
+  height: 10px;
+  border-radius: 99px;
+  background: var(--ink);
+  opacity: 0.12;
+  margin-top: -6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 10px 3px 5px;
+}

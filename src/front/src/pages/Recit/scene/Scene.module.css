@@ -1,0 +1,429 @@
+/* Scènes collantes du Récit : « Une équation » (tissue) et « Trois façons » (sun). */
+
+.eqSection {
+  --field: var(--tissue);
+  padding-top: 40px;
+}
+.castSection {
+  --field: var(--sun);
+  padding-top: 76px;
+}
+
+.h2 {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: var(--fs-h2);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'wdth' 85, 'opsz' 72;
+  margin: 0;
+  max-width: 14em;
+}
+.h3 {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: var(--fs-h3);
+  line-height: 1.05;
+  font-variation-settings: 'wdth' 90;
+  margin: 0;
+  margin-bottom: 10px;
+}
+.intro {
+  margin: 18px 0 0;
+}
+
+/* ---- Grille scène / étapes ---- */
+.scroller {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 56px;
+  margin-top: 24px;
+}
+.stageCol {
+  position: relative;
+}
+.sticky {
+  position: sticky;
+  top: 20px;
+  height: calc(100vh - 40px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 26px;
+}
+
+.eqSticker {
+  padding: 4px 26px;
+  z-index: 2;
+}
+.equation {
+  font-size: 1.5rem;
+}
+.equation :global(.katex-display) {
+  margin: 0.4em 0;
+}
+.equation :global(.eq-diff),
+.equation :global(.eq-react) {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+.equation :global(.eq-diff)::before,
+.equation :global(.eq-react)::before {
+  content: '';
+  position: absolute;
+  inset: -2px -6px -2px -6px;
+  z-index: -1;
+  background: var(--sun);
+  border-radius: 6px 10px 5px 12px;
+  transform: scaleX(0.02) rotate(-1deg);
+  transform-origin: left center;
+  opacity: 0;
+  transition: transform 0.4s var(--ease-out), opacity 0.2s var(--ease-out);
+}
+.equation[data-term='diff'] :global(.eq-diff)::before,
+.equation[data-term='react'] :global(.eq-react)::before,
+.equation[data-term='all'] :global(.eq-diff)::before,
+.equation[data-term='all'] :global(.eq-react)::before {
+  transform: scaleX(1) rotate(-1deg);
+  opacity: 1;
+}
+
+.patchWrap {
+  position: relative;
+  width: min(100%, 620px, calc(100vh - 230px));
+  aspect-ratio: 1;
+  flex: none;
+}
+.castSection .patchWrap {
+  width: min(100%, 560px, calc(100vh - 200px));
+}
+.patch {
+  position: absolute !important;
+  inset: 0;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.tChip {
+  position: absolute;
+  left: 18px;
+  bottom: -16px;
+  font-size: 1.0625rem;
+}
+.tOf {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+.regime {
+  position: absolute;
+  right: 18px;
+  top: -16px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: var(--r-chip);
+  box-shadow: var(--shadow-1);
+  padding: 3px 10px;
+  font-family: var(--f-hand);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+/* ---- Étapes ---- */
+.steps {
+  padding: 0 0 22vh;
+}
+.step {
+  min-height: 55vh;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 18vh;
+}
+.step:first-child {
+  padding-top: 12vh;
+}
+.step:last-child {
+  min-height: 45vh;
+}
+.inlineStage {
+  display: none;
+}
+.stepBody {
+  max-width: 30em;
+  font-size: 1.1875rem;
+  opacity: 0.55;
+  transition: opacity 0.32s var(--ease-out);
+}
+.step[data-active] .stepBody {
+  opacity: 1;
+}
+.stepBody p {
+  margin: 0;
+  margin-bottom: 14px;
+}
+.stepNote {
+  margin-top: 8px;
+}
+
+/* Profil 1D (étape « Ensemble ») */
+.profile {
+  margin: 8px 0 16px;
+  padding: 12px 14px 8px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: var(--shadow-1);
+}
+.profileSvg {
+  display: block;
+  width: 100%;
+  height: 110px;
+  overflow: visible;
+}
+.profileLine {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.profileArea {
+  fill: var(--cell-half);
+  opacity: 0.4;
+}
+.halfLine {
+  stroke: var(--ink-soft);
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+  vector-effect: non-scaling-stroke;
+}
+.baseLine {
+  stroke: var(--ink);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.profileCap {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+.halfNote {
+  text-align: center;
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-height: 40px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.factsWait {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+.params {
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+/* ---- Trois façons ---- */
+.castIntro {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 40px;
+  align-items: end;
+}
+.castLede {
+  font-size: 1.25rem;
+  max-width: 28em;
+  margin: 0;
+}
+.castCaption {
+  margin: 0;
+  font-weight: 700;
+  max-width: 30em;
+  min-height: 3em;
+}
+.charRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.charArt {
+  display: grid;
+  justify-items: center;
+  line-height: 0;
+}
+.charBubble {
+  align-self: flex-start;
+  max-width: 260px;
+  font-size: 1.1875rem;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lineup {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 34px;
+  align-items: end;
+  margin-top: 10px;
+}
+.who {
+  display: grid;
+  justify-items: center;
+}
+/* Rang en désordre : hauteurs et appuis décalés, le dernier mord sur la vague. */
+.lineup {
+  z-index: 3;
+  margin-bottom: -46px;
+}
+.who:nth-child(1) {
+  translate: 0 -8px;
+}
+.who:nth-child(2) {
+  translate: 0 -58px;
+  rotate: -2deg;
+}
+.who:nth-child(3) {
+  translate: 0 46px;
+  rotate: 3deg;
+  position: relative;
+  z-index: 4;
+}
+.whoArt {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.whoName {
+  margin-top: 14px;
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 1.625rem;
+  line-height: 1;
+  font-variation-settings: 'wdth' 90;
+}
+.lineupNote {
+  grid-column: 2 / -1;
+  justify-self: end;
+  margin-top: 18px;
+}
+
+/* ---- Mobile : scène collante en haut, étapes dessous ---- */
+@media (max-width: 900px) {
+  .scroller {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  /* Pas de scène collante sur téléphone : chaque étape porte sa petite scène. */
+  .stageCol {
+    display: none;
+  }
+  .inlineStage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 26px;
+  }
+  .sticky {
+    position: static;
+    height: auto;
+    gap: 14px;
+    align-items: center;
+  }
+  .eqSticker {
+    padding: 0 12px;
+  }
+  .equation {
+    font-size: 1.05rem;
+  }
+  .patchWrap,
+  .castSection .patchWrap {
+    width: min(78vw, 300px);
+  }
+  .regime {
+    font-size: 0.875rem;
+    right: 6px;
+  }
+  .tChip {
+    font-size: 0.9375rem;
+    left: 6px;
+  }
+  .castCaption {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    text-align: center;
+    min-height: 4.05em; /* 3 lignes réservées : la scène ne saute pas */
+  }
+  .steps {
+    padding: 8px 0 40px;
+  }
+  .step,
+  .step:first-child,
+  .step:last-child {
+    min-height: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 36px;
+  }
+  .stepBody,
+  .step[data-active] .stepBody {
+    font-size: 1.0625rem;
+    opacity: 1;
+  }
+  .castIntro {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .castLede {
+    font-size: 1.0625rem;
+  }
+  .lineup {
+    grid-template-columns: 1.25fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: -24px;
+  }
+  .who:nth-child(2) {
+    translate: 0 -26px;
+    rotate: -2deg;
+  }
+  .who:nth-child(3) {
+    translate: 0 24px;
+    rotate: 3deg;
+  }
+  .whoArt {
+    height: auto !important;
+    width: 100%;
+  }
+  .whoArt svg {
+    width: 100%;
+    height: auto;
+  }
+  .whoName {
+    font-size: 1rem;
+    text-align: center;
+  }
+  .lineupNote {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  .charBubble {
+    max-width: 180px;
+  }
+}

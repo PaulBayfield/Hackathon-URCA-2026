@@ -1,0 +1,334 @@
+.section {
+  --field: var(--paper);
+  position: relative;
+  padding: 56px 0 8px;
+  scroll-margin-top: 10px;
+}
+.h2 {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: var(--fs-h2);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'wdth' 85, 'opsz' 72;
+  margin: 0;
+}
+.h3 {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: var(--fs-h3);
+  line-height: 1.05;
+  font-variation-settings: 'wdth' 90;
+  margin: 0;
+  margin-bottom: 10px;
+}
+.lede {
+  margin: 18px 0 0;
+}
+.empty {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.scroller {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 56px;
+}
+.stageCol {
+  position: relative;
+}
+.sticky {
+  position: sticky;
+  top: 12vh;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 32px;
+}
+
+/* Machine branchée au wattmètre */
+.rig {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  align-items: end;
+  gap: 0;
+}
+.machine {
+  position: relative;
+  z-index: 2;
+  margin-bottom: -10px;
+}
+.machine > div {
+  width: 100% !important;
+}
+.wire {
+  position: absolute;
+  left: 222px;
+  bottom: 70px;
+  width: 120px;
+  height: 80px;
+  overflow: visible;
+  z-index: 1;
+}
+.wireDash {
+  animation: dash 0.9s linear infinite;
+}
+@keyframes dash {
+  to { stroke-dashoffset: -36; }
+}
+.meter {
+  position: relative;
+  z-index: 2;
+  margin-left: 40px;
+  margin-bottom: 70px;
+  padding: 16px 18px 12px;
+  min-height: 0;
+}
+.meterHead {
+  margin: 0;
+  margin-bottom: 8px;
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+.meterHead strong {
+  color: var(--ink);
+}
+.fig {
+  position: relative;
+  margin: 0;
+}
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* textes SVG (Atkinson, jamais mono) */
+.t {
+  font-family: var(--f-text);
+  font-size: 18px;
+  font-weight: 700;
+  fill: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.tSoft {
+  font-family: var(--f-text);
+  font-size: 18px;
+  font-weight: 700;
+  fill: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.tStrong {
+  font-weight: 700;
+  fill: var(--ink);
+}
+.tHand {
+  font-family: var(--f-hand);
+  font-weight: 700;
+  font-size: 18px;
+  fill: var(--tumour-deep);
+}
+.exec {
+  fill: var(--heat);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.band {
+  fill: var(--paper);
+}
+.bandFill {
+  fill: var(--heat-soft);
+}
+.bandStroke {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.sep {
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  opacity: 0.35;
+}
+.sample {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-dasharray: 3 3;
+  transition: fill 0.2s var(--ease-out);
+}
+.sample[data-on='1'] {
+  fill: var(--sun);
+  stroke-dasharray: none;
+}
+.cursor {
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.net {
+  fill: var(--heat);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.netHollow {
+  fill: var(--paper);
+  stroke: var(--heat);
+  stroke-width: 4;
+}
+.idleNote {
+  position: absolute;
+  right: 0;
+  top: -8px;
+}
+.track {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-dasharray: 2 6;
+  stroke-linecap: round;
+  opacity: 0.5;
+}
+.rep {
+  fill: var(--sun);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.repHollow {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.median {
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.ratio {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 6px 0 0;
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+.ratio :global(.u-num-big) {
+  color: var(--ink);
+}
+
+.steps {
+  padding: 0 0 4vh;
+}
+.step {
+  min-height: 55vh;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 8vh;
+}
+.step:first-child {
+  padding-top: 32px;
+}
+.step:last-child {
+  min-height: 40vh;
+}
+.inlineStage {
+  display: none;
+}
+.stepBody {
+  max-width: 30em;
+  font-size: 1.1875rem;
+  opacity: 0.55;
+  transition: opacity 0.32s var(--ease-out);
+}
+.step[data-active] .stepBody {
+  opacity: 1;
+}
+.stepBody p {
+  margin: 0;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 1180px) {
+  .rig {
+    grid-template-columns: 1fr;
+  }
+  .machine {
+    width: 160px;
+    order: 2;
+    margin: -20px 0 0 -6px;
+  }
+  .wire {
+    display: none;
+  }
+  .meter {
+    margin: 0;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .section {
+    padding-top: 60px;
+  }
+  .scroller {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  /* Pas de scène collante : chaque geste porte son wattmètre. */
+  .stageCol {
+    display: none;
+  }
+  .inlineStage {
+    display: block;
+    margin-bottom: 20px;
+  }
+  .rig {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 8px;
+    align-items: start;
+  }
+  .machine {
+    position: relative;
+    order: 0;
+    width: 72px;
+    margin: 12px 0 0;
+  }
+  .meter {
+    padding: 10px 10px 8px;
+  }
+  .meterHead {
+    display: none;
+  }
+  .stepBody {
+    font-size: 1.0625rem;
+  }
+  .t {
+    font-size: 19px;
+  }
+  .tSoft,
+  .tHand {
+    font-size: 18px;
+  }
+  .idleNote {
+    display: none;
+  }
+  .step,
+  .step:first-child,
+  .step:last-child {
+    min-height: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 32px;
+  }
+  .stepBody,
+  .step[data-active] .stepBody {
+    opacity: 1;
+  }
+  .steps {
+    padding: 0 0 24px;
+  }
+}

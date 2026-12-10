@@ -1,0 +1,171 @@
+.main,
+.more {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+.more {
+  gap: 24px;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  position: relative;
+}
+
+/* Étiquette de groupe : Atkinson 700, casse de phrase, encre. Pas un surtitre. */
+.label {
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.2;
+}
+
+.hint {
+  font-size: var(--fs-small);
+  color: var(--ink-soft);
+  max-width: 30em;
+}
+
+/* ---- Tuiles-personnages ---- */
+.tiles {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  width: min(100%, 17rem);
+}
+.tile {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px 7px 8px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: var(--r-tab);
+  box-shadow: var(--shadow-1);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.1;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease-out), box-shadow var(--d-press) var(--ease-out);
+}
+.tile[data-on] {
+  background: var(--sun);
+  box-shadow: var(--shadow-2);
+}
+.tile:disabled {
+  cursor: not-allowed;
+  border-style: dashed;
+  box-shadow: none;
+  color: var(--ink-soft);
+}
+.tile:active:not(:disabled) {
+  box-shadow: 0 0 0 var(--ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tile:not([data-on]):not(:disabled):hover {
+    box-shadow: var(--shadow-2);
+    background: var(--white);
+  }
+}
+.tileName {
+  white-space: nowrap;
+}
+.ptsShort {
+  display: none;
+}
+@media (max-width: 600px) {
+  .ptsLong {
+    display: none;
+  }
+  .ptsShort {
+    display: inline;
+  }
+}
+
+/* ---- Touches ---- */
+.keys {
+  display: flex;
+  gap: 14px;
+  padding-bottom: 8px;
+}
+.keys[data-off] {
+  opacity: 0.5;
+}
+.pinnNote {
+  margin-top: -2px;
+  margin-left: 18px;
+}
+
+.minis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 4px;
+}
+.wideMini {
+  width: auto !important;
+  min-width: 58px;
+  padding: 0 12px !important;
+  white-space: nowrap;
+}
+
+/* ---- Commentaire manuscrit ---- */
+.say {
+  min-height: 6.2em;
+  max-width: 24em;
+}
+.sayText {
+  font-family: var(--f-hand);
+  font-weight: 700;
+  font-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+  line-height: 1.22;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+/* ---- Comparer avec… ---- */
+.selectWrap {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 360px;
+}
+.select {
+  appearance: none;
+  width: 100%;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: var(--r-tab);
+  box-shadow: var(--shadow-1);
+  padding: 10px 44px 10px 14px;
+  cursor: pointer;
+  transition: box-shadow var(--d-press) var(--ease-out), transform var(--d-press) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .select:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-2);
+  }
+}
+.chev {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  font-size: 1rem;
+}

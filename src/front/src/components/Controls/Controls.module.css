@@ -1,0 +1,215 @@
+/* ---- Bouton ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--f-text);
+  font-weight: 700;
+  font-size: 1.1875rem;
+  line-height: 1.2;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--sun);
+  border: 3px solid var(--ink);
+  border-radius: var(--r-btn);
+  padding: 15px 22px;
+  box-shadow: var(--shadow-2);
+  cursor: pointer;
+  transition: transform var(--d-press) var(--ease-out), box-shadow var(--d-press) var(--ease-out);
+}
+.btn[data-variant='sticker'] {
+  background: var(--paper);
+  font-size: 1.0625rem;
+  padding: 10px 16px;
+  border-radius: var(--r-tab);
+  box-shadow: var(--shadow-1);
+}
+.btn[data-variant='sticker'][aria-pressed='true'] { background: var(--sun); }
+.btnFlame { margin: -4px 0; }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-3); }
+  .btn:hover .btnFlame g { animation-duration: 0.35s; }
+}
+.btn:active { transform: translate(4px, 4px) scale(0.98); box-shadow: 0 0 0 var(--ink); }
+.btn:disabled { cursor: not-allowed; opacity: 0.55; transform: none; box-shadow: none; }
+
+/* ---- Interrupteur ---- */
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  user-select: none;
+}
+.swLabel {
+  background: none;
+  border: 0;
+  padding: 4px 2px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: color 0.2s var(--ease-out);
+}
+.swLabel[aria-pressed='true'] { color: var(--ink); }
+.track {
+  position: relative;
+  flex: none;
+  width: 86px;
+  height: 44px;
+  padding: 0;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: var(--sky);
+  box-shadow: var(--shadow-1);
+  cursor: pointer;
+  transition: background-color 0.3s var(--ease-io);
+}
+.track[data-on] { background: var(--sun); }
+.knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  transition: transform 0.38s var(--spring);
+}
+.track[data-on] .knob { transform: translateX(42px); }
+.knob::before,
+.knob::after {
+  content: '';
+  position: absolute;
+  top: 9px;
+  width: 4px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+.knob::before { left: 7px; }
+.knob::after { right: 7px; }
+.switch[data-disabled] { opacity: 0.55; }
+
+/* ---- Touche ---- */
+.key {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 118px;
+  height: 112px;
+  padding: 0;
+  border: 3px solid var(--ink);
+  border-radius: var(--r-key);
+  background: var(--paper);
+  box-shadow: var(--depth-key);
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.12s var(--ease-out), box-shadow 0.12s var(--ease-out), background-color 0.2s var(--ease-out);
+}
+.key b {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 2.625rem;
+  line-height: 1;
+  font-variation-settings: 'wdth' 85;
+  font-variant-numeric: tabular-nums;
+}
+.key small {
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.key[data-pressed] {
+  background: var(--sun);
+  transform: translateY(5px);
+  box-shadow: 0 3px 0 var(--ink);
+}
+.key:active:not(:disabled) { transform: translateY(8px); box-shadow: 0 0 0 var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .key:not([data-pressed]):not(:disabled):hover {
+    transform: translateY(-3px) rotate(-2deg);
+    box-shadow: 0 11px 0 var(--ink);
+  }
+}
+.key[data-size='md'] { width: 84px; height: 76px; }
+.key[data-size='md'] b { font-size: 1.875rem; }
+.key[data-size='mini'] {
+  width: 48px;
+  height: 44px;
+  border-radius: 12px;
+  box-shadow: 0 4px 0 var(--ink);
+}
+.key[data-size='mini'] b { font-size: 1.0625rem; font-family: var(--f-text); font-weight: 700; }
+.key[data-size='mini'][data-pressed] { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+.key[data-size='mini']:active:not(:disabled) { transform: translateY(4px); box-shadow: none; }
+.key[data-unavailable] {
+  border-style: dashed;
+  border-color: var(--ink-soft);
+  box-shadow: none;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: not-allowed;
+}
+.key:disabled:not([data-unavailable]) { opacity: 0.5; cursor: not-allowed; }
+@media (max-width: 900px) {
+  .key[data-size='lg'] { width: 96px; height: 96px; }
+  .key[data-size='lg'] b { font-size: 2.25rem; }
+}
+
+/* ---- Onglets ---- */
+.tabs { display: flex; flex-wrap: wrap; gap: 14px; }
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: var(--r-tab);
+  padding: 8px 16px 8px 10px;
+  box-shadow: var(--shadow-1);
+  cursor: pointer;
+}
+.tabs[data-size='sm'] { gap: 10px; }
+.tabs[data-size='sm'] .tab { border-radius: 12px; font-size: var(--fs-small); padding: 6px 12px; }
+.tab[data-on] { background: var(--sun); }
+
+/* ---- Autocollant, bulle ---- */
+.sticker {
+  border: 3px solid var(--ink);
+  color: var(--ink);
+}
+.bubble {
+  position: relative;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  padding: 8px 12px;
+  font-family: var(--f-hand);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.2;
+  box-shadow: var(--shadow-1);
+  color: var(--ink);
+}
+.bubble::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: var(--paper);
+  border-right: 3px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
+}
+.bubble[data-tail='bottom-left']::after { bottom: -12px; left: 28px; transform: rotate(45deg) skew(8deg, 8deg); }
+.bubble[data-tail='bottom-right']::after { bottom: -12px; right: 28px; transform: rotate(45deg) skew(8deg, 8deg); }
+.bubble[data-tail='left']::after { left: -12px; top: 50%; margin-top: -9px; transform: rotate(135deg) skew(8deg, 8deg); }
+.bubble[data-tail='top-left']::after { top: -12px; left: 28px; transform: rotate(225deg) skew(8deg, 8deg); }
+.bubble[data-tail='none']::after { display: none; }

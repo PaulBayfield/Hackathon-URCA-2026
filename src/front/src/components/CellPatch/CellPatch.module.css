@@ -1,0 +1,27 @@
+.patch {
+  position: relative;
+  overflow: hidden;
+  background: var(--cell-bg);
+  border: 4px solid var(--ink);
+  border-radius: var(--r-patch);
+  box-shadow: var(--shadow-3);
+}
+.patch[data-hero] {
+  border-radius: var(--r-patch-hero);
+  box-shadow: var(--shadow-4);
+  transform: rotate(1.5deg);
+}
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.field {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+}
+.field .canvas {
+  position: absolute;
+  inset: 0;
+}
