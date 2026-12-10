@@ -1,9 +1,9 @@
 """Mesure l'énergie des 3 algorithmes Fisher-KPP et écrit un CSV par outil pour l'UI.
 
-Algorithmes (package fisher_kpp) :
-    algo 1, différences finies : fd-naive, fd-lu
-    algo 2, éléments finis P1  : p1-consistent, p1-lumped
-    algo 3, PINN (ScimBa)      : pinn-train, pinn-eval
+Algorithmes (package fisher_kpp), la colonne `algo` du CSV porte le nom du module :
+    algo 1, finite_differences : fd-naive, fd-lu
+    algo 2, finite_elements    : p1-consistent, p1-lumped
+    algo 3, pinn               : pinn-train, pinn-eval
 
 Outils de mesure (package fisher_kpp.benchmark), un CSV par outil dans results/ :
     mesure_codecarbon     estimation logicielle, tourne partout        -> results/codecarbon.csv
@@ -37,8 +37,8 @@ TOOLS = ("codecarbon", "jouleprofiler")  # module fisher_kpp.benchmark.mesure_<o
 
 ALL_CASES = GRID_CASES + PINN_CASES
 ALGO_FAMILY = {
-    "fd-naive": "differences_finies", "fd-lu": "differences_finies",
-    "p1-consistent": "elements_finis_p1", "p1-lumped": "elements_finis_p1",
+    "fd-naive": "finite_differences", "fd-lu": "finite_differences",
+    "p1-consistent": "finite_elements", "p1-lumped": "finite_elements",
     "pinn-train": "pinn", "pinn-eval": "pinn",
 }
 
