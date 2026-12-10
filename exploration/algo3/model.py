@@ -24,7 +24,7 @@ from scimba_torch.numerical_solvers.temporal_pde.pinns import (
     NaturalGradientTemporalPinns,
 )
 
-from pde import FisherKPP2D, initial_condition
+from exploration.algo3.pde import FisherKPP2D, initial_condition
 
 # Tailles de réseau mesurées (couches cachées).
 CONFIGS = {

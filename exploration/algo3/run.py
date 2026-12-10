@@ -30,7 +30,7 @@ import torch  # noqa: E402  (après OMP_NUM_THREADS)
 from scimba_torch.utils.scimba_tensors import LabelTensor  # noqa: E402
 
 sys.path.insert(0, os.path.dirname(__file__))
-from model import CONFIGS, build_pinn  # noqa: E402
+from exploration.algo3.model import CONFIGS, build_pinn  # noqa: E402
 
 N_GRID = 129  # grille d'évaluation 129 x 129 à t = T
 
