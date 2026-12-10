@@ -1,4 +1,4 @@
-"""Mesure d'un cas avec Joule Profiler (https://joule-profiler.github.io/). Utilisé par exploration/main.py.
+"""Mesure d'un cas avec Joule Profiler (https://joule-profiler.github.io/). Utilisé par main.py.
 
 Joule Profiler lit les compteurs RAPL : Linux seulement, CPU Intel, droits root ou kernel.perf_event_paranoid=0.
 
@@ -19,7 +19,6 @@ from collections import defaultdict
 from pathlib import Path
 
 NAME = "jouleprofiler"
-OUTPUT = Path(__file__).resolve().parent / "results.csv"
 START, END = "__CALCUL__", "__FIN__"  # marqueurs écrits par fisher_kpp.cli
 J_PER_KWH = 3.6e6
 UNIT_TO_J = {"µJ": 1e-6, "uJ": 1e-6, "mJ": 1e-3, "J": 1.0}

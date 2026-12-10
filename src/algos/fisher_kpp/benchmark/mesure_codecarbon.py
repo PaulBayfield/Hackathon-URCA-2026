@@ -1,16 +1,14 @@
-"""Mesure d'un cas avec CodeCarbon, dans le même processus. Utilisé par exploration/main.py.
+"""Mesure d'un cas avec CodeCarbon, dans le même processus. Utilisé par main.py.
 
 setup() est fait hors mesure, puis CodeCarbon mesure `repeat` appels à run().
 Le pays est fixé (mode offline) pour que l'intensité carbone ne dépende pas de la localisation.
 """
 import logging
 import time
-from pathlib import Path
 
 from fisher_kpp.cli import create
 
 NAME = "codecarbon"
-OUTPUT = Path(__file__).resolve().parent / "results.csv"
 COLUMNS = [
     "cpu_energy_kwh", "ram_energy_kwh", "gpu_energy_kwh",
     "emissions_kg", "emissions_per_run_kg", "cpu_power_w", "ram_power_w",
@@ -23,7 +21,7 @@ def unavailable(args):
     try:
         import codecarbon  # noqa: F401
     except ImportError:
-        return "codecarbon n'est pas installé (lancer avec `uv run --with codecarbon ...`)"
+        return "codecarbon n'est pas installé (lancer `uv sync`)"
     return None
 
 

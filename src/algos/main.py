@@ -1,22 +1,22 @@
 """Mesure l'énergie des 3 algorithmes Fisher-KPP et écrit un CSV par outil pour l'UI.
 
-Algorithmes (package src/algos/fisher_kpp) :
+Algorithmes (package fisher_kpp) :
     algo 1, différences finies : fd-naive, fd-lu
     algo 2, éléments finis P1  : p1-consistent, p1-lumped
     algo 3, PINN (ScimBa)      : pinn-train, pinn-eval
 
-Outils de mesure, un module et un results.csv par dossier :
-    codecarbon/mesure_codecarbon.py       estimation logicielle, tourne partout
-    jouleprofiler/mesure_jouleprofiler.py compteurs RAPL, Linux seulement
+Outils de mesure (package fisher_kpp.benchmark), un CSV par outil dans results/ :
+    mesure_codecarbon     estimation logicielle, tourne partout        -> results/codecarbon.csv
+    mesure_jouleprofiler  compteurs RAPL, Linux seulement              -> results/jouleprofiler.csv
 
 Les deux CSV ont les mêmes colonnes communes (case, algo, duration_per_run_s, energy_per_run_kwh...)
 puis des colonnes propres à l'outil. Un outil indisponible (ex. Joule Profiler sous Windows) est sauté.
 
-Lancement, depuis src/algos (pour avoir l'environnement du package) :
-    uv run --with codecarbon python ../../exploration/main.py
-    uv run --with codecarbon python ../../exploration/main.py --tools codecarbon --cases fd-lu p1-lumped --repeat 20
-    uv run python ../../exploration/main.py --tools jouleprofiler --sudo --joule-args="-D profiler.rapl_backend=powercap"
-    uv run python ../../exploration/main.py --tools jouleprofiler --dry-run   # affiche les commandes sans les lancer
+Lancement, depuis src/algos :
+    uv run python main.py
+    uv run python main.py --tools codecarbon --cases fd-lu p1-lumped --repeat 20
+    uv run python main.py --tools jouleprofiler --sudo --joule-args="-D profiler.rapl_backend=powercap"
+    uv run python main.py --tools jouleprofiler --dry-run   # affiche les commandes sans les lancer
 """
 import fisher_kpp  # noqa: F401  en premier : fixe la limite de threads avant numpy et torch
 
@@ -32,12 +32,8 @@ from pathlib import Path
 from fisher_kpp import NUM_THREADS
 from fisher_kpp.cli import GRID_CASES, PINN_CASES
 
-HERE = Path(__file__).resolve().parent
-# Les dossiers codecarbon/ et jouleprofiler/ ne sont pas des packages (codecarbon/ masquerait le vrai
-# package codecarbon) : on ajoute chaque dossier au chemin et on importe son module mesure_<outil>.
-TOOLS = ("codecarbon", "jouleprofiler")
-for tool in TOOLS:
-    sys.path.insert(0, str(HERE / tool))
+RESULTS_DIR = Path(__file__).resolve().parent / "results"
+TOOLS = ("codecarbon", "jouleprofiler")  # module fisher_kpp.benchmark.mesure_<outil>
 
 ALL_CASES = GRID_CASES + PINN_CASES
 ALGO_FAMILY = {
@@ -108,6 +104,7 @@ def parse_args(argv):
     p.add_argument("--cases", nargs="+", choices=ALL_CASES, default=list(ALL_CASES), help="cas à lancer (défaut : tous)")
     p.add_argument("--repeat", type=int, default=3, help="nombre de run() mesurés par cas")
     p.add_argument("--overwrite", action="store_true", help="écrase les CSV au lieu d'ajouter les lignes")
+    p.add_argument("--results-dir", type=Path, default=RESULTS_DIR, help="dossier des CSV (<outil>.csv)")
 
     g = p.add_argument_group("FD et P1")
     g.add_argument("--n", type=int, default=64, help="intervalles par côté")
@@ -143,7 +140,7 @@ def main(argv=None):
     for tool in args.tools:
         if args.dry_run and tool != "jouleprofiler":
             continue  # --dry-run ne concerne que Joule Profiler
-        module = importlib.import_module(f"mesure_{tool}")
+        module = importlib.import_module(f"fisher_kpp.benchmark.mesure_{tool}")
         reason = module.unavailable(args)
         if reason:
             print(f"[{tool}] ignoré : {reason}", file=sys.stderr)
@@ -152,8 +149,9 @@ def main(argv=None):
         rows = run_tool(module, args, session_id)
         if rows:
             columns = COMMON_COLUMNS + module.COLUMNS + FOOTER_COLUMNS
-            write_rows(rows, module.OUTPUT, columns, args.overwrite)
-            print(f"[{tool}] {len(rows)} ligne(s) ecrite(s) dans {module.OUTPUT}")
+            output = args.results_dir / f"{tool}.csv"
+            write_rows(rows, output, columns, args.overwrite)
+            print(f"[{tool}] {len(rows)} ligne(s) ecrite(s) dans {output}")
 
 
 if __name__ == "__main__":
