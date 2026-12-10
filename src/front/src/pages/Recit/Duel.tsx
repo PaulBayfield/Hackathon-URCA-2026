@@ -7,7 +7,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView } from 'motion/react';
-import { Button, HandNote, Machine, Reveal, Stamp, TextLink, Tooltip, WaveEdge, emberRateFromPower, usePuffs, useSessionMeter } from '../../components';
+import { Button, HandNote, Machine, Reveal, Stamp, TextLink, Tooltip, WaveEdge, emberRateFromPower, usePuffs, useMeterAdd } from '../../components';
 import {
   energyJ,
   energyParts,
@@ -57,7 +57,7 @@ export function Duel({ results, reduced }: { results: ResultsFile; reduced: bool
 
 function DuelInner({ results, duel, reduced }: { results: ResultsFile; duel: DuelData; reduced: boolean }) {
   const { naive, lu, tool, ratio, ratios } = duel;
-  const meter = useSessionMeter();
+  const addToMeter = useMeterAdd();
   const sectionRef = useRef<HTMLElement>(null);
   const inView = useInView(sectionRef, { once: true, amount: 0.35 });
   const dN = naive.durationS.median;
@@ -93,8 +93,8 @@ function DuelInner({ results, duel, reduced }: { results: ResultsFile; duel: Due
       if (t >= dN) {
         unsub();
         setS(dN);
-        meter.add(`run:${naive.id}`, runLabel(results, naive), eN, { once: true });
-        meter.add(`run:${lu.id}`, runLabel(results, lu), eL, { once: true });
+        addToMeter(`run:${naive.id}`, runLabel(results, naive), eN, { once: true });
+        addToMeter(`run:${lu.id}`, runLabel(results, lu), eL, { once: true });
         return;
       }
       if (last > 0.05) {

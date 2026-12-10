@@ -18,7 +18,9 @@ COPY public ./public
 COPY src ./src
 RUN npm run build \
  && mv dist/data dist/data-mock \
- && mkdir dist/data
+ && mkdir dist/data \
+ && find dist -type f \( -name '*.js' -o -name '*.css' -o -name '*.html' -o -name '*.json' -o -name '*.svg' \) \
+      -size +512c -exec gzip -9 -k -n {} +
 
 # ---- serve ------------------------------------------------------------------
 FROM nginx:1.29-alpine AS serve

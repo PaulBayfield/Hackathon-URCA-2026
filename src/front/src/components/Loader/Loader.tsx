@@ -47,7 +47,7 @@ export function BootLoader({ results }: { results: ResultsFile | null; steps?: L
           animate={{ y: 0, rotate: -2, opacity: 1 }}
           transition={springPop}
         >
-          <img src="/assets/URCA_original.png" alt="Université de Reims Champagne-Ardenne" />
+          <img src="/assets/urca-logo.webp" alt="Université de Reims Champagne-Ardenne" />
         </motion.span>
         <CellPatch className={styles.patch} radius="44px 52px 40px 56px" shadow={3}>
           <CellCrowd sample={sim.at} ripple={reduced ? undefined : 'boot'} pitch={24} ariaLabel="Une petite tumeur en cellules, calculée à t = 2,5" />

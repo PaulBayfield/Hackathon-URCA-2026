@@ -14,8 +14,13 @@
  * Un fichier PRÉSENT mais INVALIDE (JSON cassé, contrat non respecté) n'est
  * PAS masqué : on affiche l'erreur (les équipes doivent la voir).
  */
-import { ContractError, parseEquivalents, parseFields, parseResults, parseTraining } from './schema';
+import { ContractError } from './errors';
 import type { EquivalentsFile, FieldsFile, ResultsFile, TrainingFile } from './types';
+
+// zod (validation) vit dans son propre chunk : il se télécharge en parallèle
+// de results.json au lieu d'alourdir le bundle initial.
+let schemaMod: Promise<typeof import('./schema')> | null = null;
+const schema = () => (schemaMod ??= import('./schema'));
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 export const DATA_BASES = {
@@ -55,7 +60,10 @@ export { ContractError };
 async function fetchJSON(url: string, signal?: AbortSignal): Promise<unknown> {
   let res: Response;
   try {
-    res = await fetch(url, { cache: 'no-cache', signal, headers: { Accept: 'application/json' } });
+    // Pas de `cache: 'no-cache'` : le serveur impose déjà la revalidation
+    // (nginx « no-cache, must-revalidate » sur /data/), et ce mode empêcherait
+    // de réutiliser le préchargement lancé par index.html.
+    res = await fetch(url, { signal, headers: { Accept: 'application/json' } });
   } catch (e) {
     if ((e as Error).name === 'AbortError') throw e;
     throw new MissingFileError(url, 'réseau');
@@ -100,12 +108,13 @@ export async function loadResults(signal?: AbortSignal): Promise<LoadedResults> 
         { base: DATA_BASES.mock, origin: 'mock-fallback' },
       ];
 
+  const parsing = schema();
   let lastMissing: Error | null = null;
   for (const { base, origin } of attempts) {
     const url = base + file;
     try {
       const raw = await fetchJSON(url, signal);
-      const results = parseResults(raw, url);
+      const results = (await parsing).parseResults(raw, url);
       return { results, source: { base, file, origin } };
     } catch (e) {
       if (e instanceof MissingFileError) {
@@ -122,11 +131,7 @@ export type AnnexKind = 'fields' | 'training' | 'equivalents';
 
 type AnnexData = { fields: FieldsFile; training: TrainingFile; equivalents: EquivalentsFile };
 
-const parsers: { [K in AnnexKind]: (raw: unknown, file: string) => AnnexData[K] } = {
-  fields: parseFields,
-  training: parseTraining,
-  equivalents: parseEquivalents,
-};
+const parserName = { fields: 'parseFields', training: 'parseTraining', equivalents: 'parseEquivalents' } as const;
 
 /**
  * URL d'un fichier annexe d'après results.files ; null = absent du contrat.
@@ -146,7 +151,11 @@ export function loadAnnex<K extends AnnexKind>(kind: K, url: string): Promise<An
   const key = `${kind}|${url}`;
   let p = annexCache.get(key) as Promise<AnnexData[K]> | undefined;
   if (!p) {
-    p = fetchJSON(url).then((raw) => parsers[kind](raw, url));
+    const parsing = schema();
+    p = fetchJSON(url).then(async (raw) => {
+      const parse = (await parsing)[parserName[kind]] as (raw: unknown, file: string) => AnnexData[K];
+      return parse(raw, url);
+    });
     annexCache.set(key, p);
     p.catch(() => annexCache.delete(key)); // permet « Réessayer »
   }

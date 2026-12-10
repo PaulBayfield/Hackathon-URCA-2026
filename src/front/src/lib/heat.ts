@@ -32,7 +32,15 @@ export const COLD_STOPS = ERROR_STOPS;
 
 export type ColormapName = 'u' | 'error' | /** @deprecated = 'u' */ 'heat' | /** @deprecated = 'error' */ 'cold';
 
-const hexRgb = (h: string): [number, number, number] => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)) as [number, number, number];
+const hexCache = new Map<string, [number, number, number]>();
+const hexRgb = (h: string): [number, number, number] => {
+  let c = hexCache.get(h);
+  if (!c) {
+    c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)) as [number, number, number];
+    hexCache.set(h, c);
+  }
+  return c;
+};
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const clamp01 = (t: number) => (t < 0 ? 0 : t > 1 ? 1 : t);
 
@@ -45,22 +53,42 @@ export function mixRgb(a: string, b: string, t: number): [number, number, number
 }
 const css = ([r, g, b]: [number, number, number]) => `rgb(${r} ${g} ${b})`;
 
+/*
+ * Les canvas appellent colU / errorColor des milliers de fois par image : on
+ * précalcule les chaînes CSS sur 1024 crans (écart < 0,1 niveau par canal,
+ * invisible) au lieu de reparser les hex et reconstruire la chaîne à chaque appel.
+ */
+const STEPS = 1023;
+function cssTable(f: (t: number) => [number, number, number]): string[] {
+  const out = new Array<string>(STEPS + 1);
+  for (let i = 0; i <= STEPS; i++) out[i] = css(f(i / STEPS));
+  return out;
+}
+const idx = (t: number) => (t > 0 ? (t < 1 ? Math.round(t * STEPS) : STEPS) : 0); // NaN → 0
+let uTable: string[] | null = null;
+let errTable: string[] | null = null;
+let machineTable: string[] | null = null;
+
 /** Couleur d'une cellule pour u ∈ [0,1]. */
 export function colU(u: number): string {
-  return css(u < 0.5 ? mixRgb(U_STOPS[0], U_STOPS[1], u * 2) : mixRgb(U_STOPS[1], U_STOPS[2], (u - 0.5) * 2));
+  uTable ??= cssTable((t) => (t < 0.5 ? mixRgb(U_STOPS[0], U_STOPS[1], t * 2) : mixRgb(U_STOPS[1], U_STOPS[2], (t - 0.5) * 2)));
+  return uTable[idx(u)];
 }
 
 /** Couleur de la carte d'erreur pour t ∈ [0,1]. */
 export function errorColor(t: number): string {
-  return css(t < 0.5 ? mixRgb(ERROR_STOPS[0], ERROR_STOPS[1], t * 2) : mixRgb(ERROR_STOPS[1], ERROR_STOPS[2], (t - 0.5) * 2));
+  errTable ??= cssTable((x) => (x < 0.5 ? mixRgb(ERROR_STOPS[0], ERROR_STOPS[1], x * 2) : mixRgb(ERROR_STOPS[1], ERROR_STOPS[2], (x - 0.5) * 2)));
+  return errTable[idx(t)];
 }
 
 /** Couleur du corps de la machine pour la chaleur h ∈ [0,1] (§4.3). */
 export function machineColor(h: number): string {
-  const k = clamp01(h);
-  if (k < 0.4) return css(mixRgb(MACHINE_STOPS[0], MACHINE_STOPS[1], k / 0.4));
-  if (k < 0.68) return css(mixRgb(MACHINE_STOPS[1], MACHINE_STOPS[2], (k - 0.4) / 0.28));
-  return css(mixRgb(MACHINE_STOPS[2], MACHINE_STOPS[3], (k - 0.68) / 0.32));
+  machineTable ??= cssTable((k) => {
+    if (k < 0.4) return mixRgb(MACHINE_STOPS[0], MACHINE_STOPS[1], k / 0.4);
+    if (k < 0.68) return mixRgb(MACHINE_STOPS[1], MACHINE_STOPS[2], (k - 0.4) / 0.28);
+    return mixRgb(MACHINE_STOPS[2], MACHINE_STOPS[3], (k - 0.68) / 0.32);
+  });
+  return machineTable[idx(h)];
 }
 
 /**

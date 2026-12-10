@@ -3,10 +3,12 @@
  * légèrement décalées (±1°), qui s'ouvrent en accordéon (grid-template-rows
  * 0fr → 1fr, 320 ms). Tous les chiffres viennent de results.json.
  */
-import { useMemo, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { motion } from 'motion/react';
-import katex from 'katex';
 import 'katex/dist/katex.min.css';
+import texProblem from './tex/problem.tex?katex';
+import texValidity from './tex/validity.tex?katex';
+import texCo2 from './tex/co2.tex?katex';
 import {
   TOOL_LABEL,
   energyJ,
@@ -31,18 +33,13 @@ import { runLabel } from '../../lib/algos';
 import { easeOut, staggerDelay } from '../../lib/motion';
 import styles from './Protocol.module.css';
 
-function Tex({ src, block = true }: { src: string; block?: boolean }) {
-  const html = useMemo(() => {
-    try {
-      return katex.renderToString(src, { displayMode: block, throwOnError: false, output: 'html' });
-    } catch {
-      return src;
-    }
-  }, [src, block]);
-  return <span className={block ? styles.texBlock : styles.texInline} dangerouslySetInnerHTML={{ __html: html }} />;
+/** Formule pré-rendue au build (plugin katex-prerender) ; `@@1` reçoit la valeur calculée. */
+function Tex({ html, value }: { html: string; value?: string }) {
+  const out = value == null ? html : html.replace('@@1', value);
+  return <span className={styles.texBlock} dangerouslySetInnerHTML={{ __html: out }} />;
 }
 
-const num = (v: number) => String(v).replace('.', '{,}');
+const num = (v: number) => String(v).replace('.', ',');
 
 export function Protocol({
   results,
@@ -69,7 +66,7 @@ export function Protocol({
       kicker: 'Fisher-KPP sur [0,1]²',
       body: (
         <>
-          <Tex src={String.raw`\frac{\partial u}{\partial t} = D\,\Delta u + \rho\,u(1-u),\qquad u_0 = A\,e^{-\frac{(x-0{,}5)^2+(y-0{,}5)^2}{2\sigma^2}}`} />
+          <Tex html={texProblem} />
           <p>
             u est la densité de cellules tumorales, D leur diffusion dans le tissu, ρ leur prolifération. u = 0 au bord
             (Dirichlet). Les trois méthodes résolvent exactement ce problème, avec les mêmes paramètres.
@@ -121,7 +118,7 @@ export function Protocol({
       kicker: `seuil ${formatPercent(p.validityThreshold, 2)}`,
       body: (
         <>
-          <Tex src={String.raw`e = \frac{\lVert u - u_{ref} \rVert_2}{\lVert u_{ref} \rVert_2}\ \text{à}\ t = T, \qquad \text{valide si } e < ${num(p.validityThreshold * 100)}\,\%`} />
+          <Tex html={texValidity} value={num(p.validityThreshold * 100)} />
           <p>
             Un seul chiffre d’erreur par run, pour vérifier que le calcul est juste. Ce n’est pas un objectif : pas d’étude
             de convergence, pas de comparaison à précision égale. Un run qui échoue est exclu de toutes les comparaisons
@@ -309,7 +306,7 @@ function Co2Panel({ results, run, tool, equivalents }: { results: ResultsFile; r
   const max = Math.max(pr.codecarbon.carbonIntensity, ...refs.map((r) => r.value));
   return (
     <>
-      <Tex src={String.raw`\text{CO}_2\,[\text{g}] = \frac{E\,[\text{J}]}{3{,}6\times10^{6}} \times I\,[\text{g/kWh}],\qquad I = ${num(pr.codecarbon.carbonIntensity)}`} />
+      <Tex html={texCo2} value={num(pr.codecarbon.carbonIntensity)} />
       <p>
         On compare d’abord en kWh, puis on convertit avec un pays fixé ({pr.codecarbon.countryIsoCode}, mode{' '}
         {pr.codecarbon.offline ? 'offline' : 'online'}) : l’intensité ne dépend pas de la localisation détectée, et la même

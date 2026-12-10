@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useSessionMeter } from '../../../components';
+import { useMeterAdd } from '../../../components';
 import { FkppSim, type SimParams } from '../sim/fkpp';
 import { crowdSampler } from './hooks';
 
@@ -26,9 +26,9 @@ export function useLiveSim(N: number, params: SimParams, { runS = 9.5, holdS = 2
   const field = useRef({ u: sim.u, N });
   const sample = useMemo(() => crowdSampler(() => field.current), []);
   const state = useRef({ acc: 0, hold: 0 });
-  const meter = useSessionMeter();
-  const live = useRef({ add: meter.add, perStepJ, onTick, runS, holdS });
-  live.current = { add: meter.add, perStepJ, onTick, runS, holdS };
+  const addToMeter = useMeterAdd();
+  const live = useRef({ add: addToMeter, perStepJ, onTick, runS, holdS });
+  live.current = { add: addToMeter, perStepJ, onTick, runS, holdS };
   const [frameKey, setFrameKey] = useState(0);
 
   useEffect(() => {

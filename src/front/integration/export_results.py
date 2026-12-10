@@ -149,7 +149,9 @@ def save(path: str, data: Dict[str, Any], indent: Optional[int] = 2) -> None:
     fd, tmp = tempfile.mkstemp(dir=d, prefix=".tmp-", suffix=".json")
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as f:
-            json.dump(data, f, ensure_ascii=False, indent=indent)
+            # Sans indentation (fields.json, ~200 000 valeurs) : séparateurs compacts.
+            seps = None if indent is not None else (",", ":")
+            json.dump(data, f, ensure_ascii=False, indent=indent, separators=seps)
             f.write("\n")
         os.chmod(tmp, 0o644)
         os.replace(tmp, path)
@@ -594,7 +596,8 @@ def write_fields(path: str, series_id: str, frames: Sequence[Tuple[float, Any]],
     out_frames = []
     for t, grid in frames:
         rows = _to_rows(grid, indexing)
-        flat = _resample(rows, size)
+        # 0 plutôt que 0.0 : même nombre côté JS, ~15 % de fichier en moins (bords, hors tumeur).
+        flat = [0 if v == 0 else v for v in _resample(rows, size)]
         out_frames.append({"t": float(t), "max": round(max(flat), 4), "data": flat})
     s: Dict[str, Any] = {"id": series_id, "algo": algo, "variant": variant, "label": label,
                          "role": role, "size": size, "frames": out_frames}

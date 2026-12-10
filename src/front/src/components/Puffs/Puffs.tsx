@@ -95,9 +95,11 @@ export function PuffsLayer() {
     let unsub: (() => void) | null = null;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
+    let dirty = false;
     const resize = () => {
       canvas.width = Math.round(window.innerWidth * dpr);
       canvas.height = Math.round(window.innerHeight * dpr);
+      dirty = false; // redimensionner efface le canvas
     };
     resize();
     window.addEventListener('resize', resize);
@@ -131,8 +133,11 @@ export function PuffsLayer() {
         }
         if (e.acc > 1) e.acc = 1;
       }
+      // Rien à l'écran ni à dessiner : on ne repeint pas un canvas plein écran vide.
+      if (!puffs.length && !dirty) return void stopIfIdle();
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
+      dirty = puffs.length > 0;
       ctx.lineWidth = 2;
       ctx.strokeStyle = '#241A33';
       ctx.fillStyle = '#FFF9F2';
@@ -154,7 +159,9 @@ export function PuffsLayer() {
         ctx.fill();
         ctx.stroke();
       }
-      ctx.globalAlpha = 1;
+      stopIfIdle();
+    };
+    const stopIfIdle = () => {
       if (!puffs.length && !emitters.size && unsub) {
         unsub();
         unsub = null;

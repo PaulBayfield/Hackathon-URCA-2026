@@ -9,7 +9,22 @@
     <meta name="color-scheme" content="light" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" href="/assets/URCA_original.png" as="image" />
+    <link rel="preload" href="/assets/urca-logo.webp" as="image" type="image/webp" fetchpriority="high" />
+    <script>
+      // Précharge results.json pendant que le bundle se télécharge (même URL
+      // que src/data/load.ts : ?data=mock / ?data=pairs).
+      (function () {
+        try {
+          var d = new URLSearchParams(location.search).get('data');
+          var l = document.createElement('link');
+          l.rel = 'preload';
+          l.as = 'fetch';
+          l.crossOrigin = 'anonymous';
+          l.href = (d === 'mock' ? '/data-mock/' : '/data/') + (d === 'pairs' ? 'results-pairs.json' : 'results.json');
+          document.head.appendChild(l);
+        } catch (e) {}
+      })();
+    </script>
     <style>
       /* Avant le JS : l'aplat tissu du chargement, pas de flash. */
       html, body { background: #FFD3DB; color: #241A33; margin: 0; }

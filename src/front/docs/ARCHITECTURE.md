@@ -42,7 +42,7 @@ src/front/
   scripts/gen-mock.mjs                               # générateur du mock
   public/
     favicon.png  apple-touch-icon.png
-    assets/  URCA_white.png  URCA_original.png  urca-emblem.png  project_illustation.webp
+    assets/  urca-logo.webp (barre, chargement)  URCA_white.png  URCA_original.png (source)  urca-emblem.png  project_illustation.webp
     data/    results.json  results-pairs.json  fields.json  training.json  equivalents.json  schema.json
   src/
     main.tsx            # polices (Bricolage, Atkinson, Shantell), global.css, providers
@@ -58,7 +58,7 @@ src/front/
       ticker.ts           # une seule boucle rAF
       storage.ts          # local/sessionStorage tolérants
     data/                                              [PARTAGÉ]
-      types.ts  schema.ts (zod)  load.ts  DataProvider.tsx  selectors.ts  format.ts  index.ts
+      types.ts  schema.ts (zod, chunk chargé à la demande)  errors.ts  load.ts  DataProvider.tsx  selectors.ts  format.ts  index.ts
     components/                                        [PARTAGÉ]
       AppShell/ TopBar/ PageTransition/ Loader/ Footer/ ProvisionalNote/ SessionMeter/
       Controls/ (Button, TextLink, Switch, Key, StickerTabs, Sticker, Bubble)
@@ -238,7 +238,7 @@ export default function AreneSketch() {
 | `AnimatedNumber` | `{ value, format, log?=true, from?, duration?=1,1 s, startOnView? }` roule dans l'espace log, sans halo. |
 | `Reveal` | `{ as?, delay? (s), tilt?, once?, amount?=0,18 }` « Rise » sans flou. **Rationné**. |
 | `AsyncGate`, `ThinkingSkeleton({ height?, label?, algo? })`, `EmptyState({ algo? })`, `InlineError` | états de données ; plus de spinner ni de balayage. |
-| `useSessionMeter().add(key, label, joules, { once })` | inchangé. |
+| `useSessionMeter().add(key, label, joules, { once })` | inchangé ; préférer `useMeterAdd()` (même fonction, stable : pas de re-rendu à chaque mise à jour du total). |
 
 **Utilitaires CSS** (`global.css`) : `u-wrap`, `u-field-{paper,tissue,sun,sky,mint,ink}`, `u-grain`, `u-section`, `u-hero-title`, `u-lede`, `u-num` (Atkinson tabulaire), `u-num-big`, `u-num-xl`, `u-hand`, `u-small`, `u-chip`, `u-tag` (`data-good` = mint), `u-link`, `u-stripes` (hachures de `--c`), `u-hatched`, `u-sr-only`, boucles `u-blink`, `u-bob`, `u-shake`.
 
@@ -285,3 +285,11 @@ cp results.json fields.json ./results/  # rafraîchir la page : les vraies mesur
 - **Pas de solveur côté front.** Le solveur Fisher-KPP du Récit (le worker) reste à écrire par la page Récit.
 - **Carte d'erreur à t = T.** Elle n'est possible que pour des séries de même taille que la référence (65×65), ou après `resampleGrid`.
 - **Poids des polices.** Bricolage Grotesque est chargée en `standard` (wght + wdth + opsz) : environ 130 kB pour le sous-ensemble latin.
+
+## Performances
+
+- **Bundle** : React/React Router et motion sont dans leurs propres chunks (`react-*.js`, `motion-*.js`, cache long entre déploiements). zod (`schema-*.js`) se charge à la demande, en parallèle de `results.json`, que `index.html` précharge dès le premier octet.
+- **KaTeX** n'est pas exécuté dans le navigateur : les formules sont des fichiers `.tex` importés avec `?katex` (`import html from './f.tex?katex'`), rendus au build par le plugin `katex-prerender` de `vite.config.ts`. Une valeur calculée s'écrit `\text{@@1}` dans le `.tex` et se remplace dans la chaîne HTML.
+- **Canvas** : `colU`/`errorColor`/`machineColor` lisent une table de 1024 couleurs précalculées ; `CellCrowd`/`CellField` gardent la taille du canvas en cache (ResizeObserver) au lieu de lire le layout à chaque image ; `CellField` échantillonne le champ et trace le bord iso une fois par champ.
+- **Compteur de session** : pour seulement alimenter le compteur, utiliser `useMeterAdd()` ; `useSessionMeter()` re-rend le composant à chaque publication du total (toutes les 250 ms pendant une simulation).
+- **Docker** : les fichiers statiques sont pré-compressés au build (`gzip -9`) et servis par `gzip_static`.

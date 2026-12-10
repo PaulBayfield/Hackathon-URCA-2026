@@ -19,7 +19,7 @@ import {
   Machine,
   TextLink,
   Tooltip,
-  useSessionMeter,
+  useMeterAdd,
   useShell,
 } from '../../components';
 import { formatEnergy, formatNumber, formatRatio, NBSP, TOOL_LABEL, type ResultsFile } from '../../data';
@@ -45,9 +45,9 @@ interface Props {
 export function Hero({ results, reduced }: Props) {
   const { revealed } = useShell();
   const play = revealed;
-  const meter = useSessionMeter();
-  const addRef = useRef(meter.add);
-  addRef.current = meter.add;
+  const addToMeter = useMeterAdd();
+  const addRef = useRef(addToMeter);
+  addRef.current = addToMeter;
   const duel = useDuel(results);
   const { base, N, nt, ref: refRun, perStepJ } = useProblem(results);
   const T = base.T;
