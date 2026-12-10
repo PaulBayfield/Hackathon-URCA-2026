@@ -130,8 +130,6 @@ algorithm.run()    # à mesurer ; peut être répété
 ## Points ouverts
 
 - Configurations à lancer : les 9 combinaisons $n \times n_t$, ou seulement les 3 couples (32, 100), (64, 200), (128, 400) ?
-- Le dossier `exploration/jouelprofiler` porte une faute de frappe (joule).
-
 ## Licence
 
 Voir [LICENSE](LICENSE).
