@@ -51,6 +51,27 @@ uv run python main.py --tools jouleprofiler --dry-run         # affiche les comm
 
 Les deux CSV partagent les colonnes `case`, `algo`, `duration_per_run_s`, `energy_per_run_kwh`, `status`, etc. Un outil indisponible est sauté. Pour les cas de moins de 0,2 s, augmenter `--repeat`, sinon la mesure est dominée par le bruit.
 
+## Brancher les résultats sur le front
+
+`export_front.py` lance tous les cas (9 combinaisons n × nt pour les algos 1 et 2, trois entraînements PINN) et écrit les fichiers lus par le front dans `results/` à la racine du dépôt, monté sous `/data/` par `docker compose` :
+
+```bash
+uv run python export_front.py                        # tout, environ 30 min
+uv run python export_front.py --mode pairs --reps 3  # 3 couples seulement, plus court
+cd ../.. && docker compose up -d --build             # http://localhost:8080
+```
+
+| Fichier | Contenu |
+|---|---|
+| `results.json` | un run par cas : durées, énergie nette CodeCarbon et Joule Profiler, CO₂, erreur L2 relative à la référence `fd-lu` n = 128, nt = 400 |
+| `fields.json` | cartes u(x, y, t) : référence de t = 0 à 4, quelques runs, PINN |
+| `training.json` | courbes d'entraînement du PINN : perte et énergie RAPL cumulée, itération par itération |
+| `equivalents.json` | équivalences sourcées, reprises du front |
+
+Chaque cas tourne dans son propre processus (`fisher_kpp/benchmark/front_worker.py`), lancé sous Joule Profiler et mesuré en même temps par CodeCarbon : les deux outils voient les mêmes exécutions. Les calculs courts sont répétés en boucle pour durer environ 2 s par mesure, 5 mesures par cas (3 pour l'entraînement PINN). La puissance au repos est mesurée au début et à la fin, puis soustraite.
+
+Les mesures brutes sont gardées dans `results/front-raw/` (ignoré par git) : relancer le script reprend là où il s'était arrêté, `--force` refait tout. Le format est décrit dans `src/front/docs/DATA_CONTRACT.md`.
+
 ## Conclusion
 
 Les trois algorithmes étaient écrits chacun à leur façon. Ils sont maintenant dans un seul package, avec les mêmes paramètres et la même commande. Les tests vérifient qu'ils donnent exactement les mêmes résultats que les versions d'origine dans `exploration/`.

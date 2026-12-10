@@ -27,8 +27,7 @@
     "useDefineForClassFields": true
   },
   "include": [
-    "src",
-    "vite.config.ts"
+    "src"
   ],
   "exclude": [
     "src/**/__tests__/**",
