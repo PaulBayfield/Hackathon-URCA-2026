@@ -1,4 +1,4 @@
-# Front « Deux chaleurs » — http://localhost:8080
+# Front « Deux chaleurs » — http://localhost:8080 (FRONT_PORT=8081 docker compose up si 8080 est pris)
 # Les mesures déposées dans ./results apparaissent sous /data/ (rafraîchir la page).
 # ./results sans results.json => le front affiche le mock embarqué (/data-mock/).
 # Image publiée par la CI : `docker compose pull` ; build local : `docker compose up --build`.
