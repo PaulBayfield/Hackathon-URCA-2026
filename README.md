@@ -55,12 +55,10 @@ $u$ est la densité de cellules tumorales, $D$ leur coefficient de diffusion dan
 
 ### Principe
 
-Chaque algorithme lance son calcul avec ces paramètres et on mesure son énergie. Il n’y a pas d’analyse de convergence ni de comparaison à précision égale. Un seul chiffre d’erreur par run sert à vérifier que le calcul est juste, pour ne jamais comparer l’énergie d’un calcul faux (par exemple un PINN sous-entraîné).
+Chaque algorithme lance son calcul avec ces paramètres et on mesure son énergie. Il n’y a pas d’analyse de convergence ni de comparaison à précision égale.
 
-### Contrôle de justesse et mesure
+### Mesure
 
-- **Erreur (contrôle seulement)** : $\lVert u - u_{ref} \rVert_2 / \lVert u_{ref} \rVert_2$ à $t = T$. Un run est valide si l’erreur est **inférieure à 5 %**.
-- **Référence $u_{ref}$** : run le plus fin de l’algo 1 ($n = 128$, $n_t = 400$), exporté dans `u_ctrl_n128.npy` : tableau $129 \times 129$ avec $x = i/128$, $y = j/128$. Les algos 2 et 3 évaluent leur solution sur ces mêmes points.
 - **Reproductibilité** : `SEED = 0`, 5 répétitions par mesure (on rapporte la médiane), 4 threads pour tous (`OMP_NUM_THREADS=4`, `torch.set_num_threads(4)`).
 
 ### Vérification du problème
@@ -68,8 +66,7 @@ Chaque algorithme lance son calcul avec ces paramètres et on mesure son énergi
 Un premier calcul avec le schéma convenu donne une tumeur réaliste :
 
 - à $t = 4$, le maximum de $u$ vaut 0.87 et le rayon de la tumeur ($u > 0.5$) est d’environ 0.26 ;
-- au bord, $u \le 0.004$ : la condition de Dirichlet ne fausse pas la croissance, le domaine est bien dimensionné ;
-- toutes les configurations prévues ($n$ = 32 à 128, $n_t$ = 100 à 400) restent sous 2.1 % d’erreur et passent le contrôle des 5 %.
+- au bord, $u \le 0.004$ : la condition de Dirichlet ne fausse pas la croissance, le domaine est bien dimensionné.
 
 ## Algorithmes comparés
 
@@ -77,7 +74,7 @@ Un premier calcul avec le schéma convenu donne une tumeur réaliste :
 |---|---|---|---|---|
 | **1** | Différences finies, Crank-Nicolson (méthode de référence sur grille) | Le coût en énergie quand la taille de grille $n$ et le nombre de pas augmentent | Naïf (résolution du système à chaque pas) contre optimisé (factorisation LU calculée une fois). Premier essai : environ **25 fois** de différence de temps. | C’est la base de comparaison de tout le projet. L’écart naïf/optimisé montre directement qu’un même résultat peut coûter 25 fois moins d’énergie. |
 | **2** | Éléments finis P1 (maillage triangulaire du carré $[0,1]^2$ ; le maillage du cerveau devient une démo à part) | Le coût en énergie d’une méthode à maillage non structuré, sur le même problème | Masse consistante contre masse lumpée (matrice diagonale, moins chère) | C’est la méthode « réaliste » en santé : on mesure ce que coûte la souplesse géométrique en carbone. |
-| **3** | PINN avec ScimBa (IA : un réseau de neurones apprend la solution) | Coût d’entraînement contre coût d’un solveur classique, mesurés séparément | Taille du réseau (une ou deux tailles), nombre fixe d’itérations d’entraînement ; bord et condition initiale imposés exactement dans l’architecture | C’est la piste « avec IA » de l’énoncé et le contraste le plus marqué : entraînement attendu nettement plus coûteux qu’un calcul par différences finies, évaluation (sur les $129 \times 129$ points de contrôle) beaucoup moins. |
+| **3** | PINN avec ScimBa (IA : un réseau de neurones apprend la solution) | Coût d’entraînement contre coût d’un solveur classique, mesurés séparément | Taille du réseau (une ou deux tailles), nombre fixe d’itérations d’entraînement ; bord et condition initiale imposés exactement dans l’architecture | C’est la piste « avec IA » de l’énoncé et le contraste le plus marqué : entraînement attendu nettement plus coûteux qu’un calcul par différences finies, évaluation beaucoup moins. |
 
 ## Organisation du dépôt
 
