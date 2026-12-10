@@ -1,0 +1,100 @@
+{
+  "$schema": "./schema.json#/$defs/EquivalentsFile",
+  "schemaVersion": "1.0.0",
+  "equivalents": [
+    {
+      "id": "brain-second",
+      "label": "seconde de cerveau humain",
+      "labelPlural": "secondes de cerveau humain",
+      "basis": "energy",
+      "joules": 20,
+      "source": "Le cerveau consomme ≈ 20 W (≈ 20 % du métabolisme de repos). Raichle & Gusnard, PNAS 2002.",
+      "url": "https://www.pnas.org/doi/10.1073/pnas.172399499"
+    },
+    {
+      "id": "led-minute",
+      "label": "minute d’ampoule LED 10 W",
+      "labelPlural": "minutes d’ampoule LED 10 W",
+      "basis": "energy",
+      "joules": 600,
+      "source": "Calcul : 10 W × 60 s."
+    },
+    {
+      "id": "web-search",
+      "label": "recherche web",
+      "labelPlural": "recherches web",
+      "basis": "energy",
+      "joules": 1080,
+      "source": "Google (2009) : ≈ 0,3 Wh par recherche. Valeur historique, ordre de grandeur.",
+      "url": "https://googleblog.blogspot.com/2009/01/powering-google-search.html"
+    },
+    {
+      "id": "streaming-minute",
+      "label": "minute de streaming vidéo",
+      "labelPlural": "minutes de streaming vidéo",
+      "basis": "energy",
+      "joules": 4620,
+      "source": "AIE (2020) : ≈ 0,077 kWh par heure de streaming (réseau + data center + terminal).",
+      "url": "https://www.iea.org/commentaries/the-carbon-footprint-of-streaming-video-fact-checking-the-headlines"
+    },
+    {
+      "id": "smartphone-charge",
+      "label": "recharge complète de smartphone",
+      "labelPlural": "recharges complètes de smartphone",
+      "basis": "energy",
+      "joules": 54000,
+      "source": "Batterie ≈ 12-15 Wh + pertes de charge : ≈ 15 Wh par recharge (ordre de grandeur courant).",
+      "url": "https://www.connaissancedesenergies.org/questions-et-reponses-energies/recharger-son-smartphone-quotidiennement-coute-cher"
+    },
+    {
+      "id": "kettle-litre",
+      "label": "litre d’eau porté à ébullition",
+      "labelPlural": "litres d’eau portés à ébullition",
+      "basis": "energy",
+      "joules": 335000,
+      "source": "Calcul : 4186 J/(kg·K) × 1 kg × 80 K (de 20 à 100 °C), sans pertes."
+    },
+    {
+      "id": "car-metre",
+      "label": "mètre en voiture thermique",
+      "labelPlural": "mètres en voiture thermique",
+      "basis": "co2",
+      "gramsCo2": 0.218,
+      "source": "ADEME, Base Empreinte / Impact CO2 : ≈ 218 g CO2eq/km pour une voiture thermique (construction incluse).",
+      "url": "https://impactco2.fr/outils/transport"
+    }
+  ],
+  "carbonIntensities": [
+    {
+      "id": "fra-codecarbon",
+      "label": "France (valeur CodeCarbon)",
+      "value": 41.44,
+      "year": 2025,
+      "source": "CodeCarbon 3.3, global_energy_mix.json (Our World in Data)",
+      "url": "https://github.com/mlco2/codecarbon"
+    },
+    {
+      "id": "fra-rte-2024",
+      "label": "France, production 2024 (RTE)",
+      "value": 21.7,
+      "year": 2024,
+      "source": "RTE, Bilan électrique 2024",
+      "url": "https://analysesetdonnees.rte-france.com/"
+    },
+    {
+      "id": "eu-2025",
+      "label": "Union européenne + CH, NO, UK (RTE)",
+      "value": 178,
+      "year": 2025,
+      "source": "RTE, comparaison européenne",
+      "url": "https://analysesetdonnees.rte-france.com/"
+    },
+    {
+      "id": "world-codecarbon",
+      "label": "Moyenne mondiale (valeur CodeCarbon)",
+      "value": 475,
+      "source": "CodeCarbon carbon_intensity_per_source.json (AIE 2019)",
+      "url": "https://github.com/mlco2/codecarbon"
+    }
+  ]
+}
