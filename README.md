@@ -53,19 +53,31 @@ $u$ est la densité de cellules tumorales, $D$ leur coefficient de diffusion dan
 | Grilles (algos 1 et 2) | $n$ = 32, 64, 128 intervalles par côté, soit $(n+1)^2$ nœuds |
 | Pas de temps (algos 1 et 2) | $n_t$ = 100, 200, 400 ; IMEX : Crank-Nicolson en diffusion, Euler explicite en réaction |
 
-### Évaluation et mesure
+### Principe
 
-- **Erreur** : $\lVert u_{num} - u_{ref} \rVert_2 / \lVert u_{ref} \rVert_2$ sur les nœuds, à $t = T$.
-- **Référence $u_{ref}$** : fichier partagé, calculé par différences finies sur une grille fine ($n = 512$).
+Chaque algorithme lance son calcul avec ces paramètres et on mesure son énergie. Il n’y a pas d’analyse de convergence ni de comparaison à précision égale. Un seul chiffre d’erreur par run sert à vérifier que le calcul est juste, pour ne jamais comparer l’énergie d’un calcul faux (par exemple un PINN sous-entraîné).
+
+### Contrôle de justesse et mesure
+
+- **Erreur (contrôle seulement)** : $\lVert u - u_{ref} \rVert_2 / \lVert u_{ref} \rVert_2$ à $t = T$. Un run est valide si l’erreur est **inférieure à 5 %**.
+- **Référence $u_{ref}$** : run le plus fin de l’algo 1 ($n = 128$, $n_t = 400$), exporté dans `u_ctrl_n128.npy` : tableau $129 \times 129$ avec $x = i/128$, $y = j/128$. Les algos 2 et 3 évaluent leur solution sur ces mêmes points.
 - **Reproductibilité** : `SEED = 0`, 5 répétitions par mesure (on rapporte la médiane), 4 threads pour tous (`OMP_NUM_THREADS=4`, `torch.set_num_threads(4)`).
+
+### Vérification du problème
+
+Un premier calcul avec le schéma convenu donne une tumeur réaliste :
+
+- à $t = 4$, le maximum de $u$ vaut 0.87 et le rayon de la tumeur ($u > 0.5$) est d’environ 0.26 ;
+- au bord, $u \le 0.004$ : la condition de Dirichlet ne fausse pas la croissance, le domaine est bien dimensionné ;
+- toutes les configurations prévues ($n$ = 32 à 128, $n_t$ = 100 à 400) restent sous 2.1 % d’erreur et passent le contrôle des 5 %.
 
 ## Algorithmes comparés
 
 | | Algorithme | Ce qu’il teste | Variante d’optimisation mesurée | Pourquoi c’est pertinent |
 |---|---|---|---|---|
 | **1** | Différences finies, Crank-Nicolson (méthode de référence sur grille) | Le coût en énergie quand la taille de grille $n$ et le nombre de pas augmentent | Naïf (résolution du système à chaque pas) contre optimisé (factorisation LU calculée une fois). Premier essai : environ **25 fois** de différence de temps. | C’est la base de comparaison de tout le projet. L’écart naïf/optimisé montre directement qu’un même résultat peut coûter 25 fois moins d’énergie. |
-| **2** | Éléments finis P1 (maillage triangulaire qui épouse la forme du cerveau) | Le coût pour une même précision, par rapport aux différences finies | Masse consistante contre masse lumpée (matrice diagonale, moins chère) | C’est la méthode « réaliste » en santé. Elle coûte plus cher à erreur égale : on mesure ce que coûte la souplesse géométrique en carbone. |
-| **3** | PINN avec ScimBa (IA : un réseau de neurones apprend la solution) | Coût d’entraînement contre coût d’un solveur classique | Taille du réseau et nombre d’itérations d’entraînement | C’est la piste « avec IA » de l’énoncé et le contraste le plus marqué : entraînement coûteux, mais évaluation ensuite très rapide. |
+| **2** | Éléments finis P1 (maillage triangulaire du carré $[0,1]^2$ ; le maillage du cerveau devient une démo à part) | Le coût en énergie d’une méthode à maillage non structuré, sur le même problème | Masse consistante contre masse lumpée (matrice diagonale, moins chère) | C’est la méthode « réaliste » en santé : on mesure ce que coûte la souplesse géométrique en carbone. |
+| **3** | PINN avec ScimBa (IA : un réseau de neurones apprend la solution) | Coût d’entraînement contre coût d’un solveur classique, mesurés séparément | Taille du réseau (une ou deux tailles), nombre fixe d’itérations d’entraînement ; bord et condition initiale imposés exactement dans l’architecture | C’est la piste « avec IA » de l’énoncé et le contraste le plus marqué : entraînement attendu nettement plus coûteux qu’un calcul par différences finies, évaluation (sur les $129 \times 129$ points de contrôle) beaucoup moins. |
 
 ## Organisation du dépôt
 
@@ -85,6 +97,17 @@ $u$ est la densité de cellules tumorales, $D$ leur coefficient de diffusion dan
 
 - **[CodeCarbon](https://codecarbon.io/)** : estime l’énergie consommée (CPU, GPU, RAM) et la convertit en émissions de CO₂ selon l’intensité carbone du réseau électrique local.
 - **[Joule Profiler](https://joule-profiler.github.io/)** : mesure l’énergie consommée par le programme, pour comparer avec l’estimation de CodeCarbon.
+
+### Protocole de mesure (proposé)
+
+- **Mesures courtes** : un calcul $n = 32$ dure quelques millisecondes alors que CodeCarbon mesure toutes les 15 s par défaut. On boucle sur plusieurs exécutions, on règle `measure_power_secs = 1` et on soustrait la consommation au repos.
+- **Machine** : sous Windows, CodeCarbon n’a pas accès aux compteurs RAPL et estime l’énergie à partir du TDP (donc proportionnellement au temps). Joule Profiler s’appuie sur RAPL sous Linux (à confirmer). Mesures finales sur une seule machine Linux, en CPU uniquement, PINN compris.
+- **Unité** : comparaison en kWh, puis conversion en CO₂ avec un pays fixé (`country_iso_code = "FRA"`, mode offline), pour que l’intensité carbone ne dépende pas de la localisation détectée.
+
+## Points ouverts
+
+- Configurations à lancer : les 9 combinaisons $n \times n_t$, ou seulement les 3 couples (32, 100), (64, 200), (128, 400) ?
+- Le dossier `src/jouelprofiler` porte une faute de frappe (joule).
 
 ## Licence
 
