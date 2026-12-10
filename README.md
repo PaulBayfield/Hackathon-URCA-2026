@@ -80,14 +80,40 @@ Un premier calcul avec le schéma convenu donne une tumeur réaliste :
 
 ```
 .
-├── assets/            # Logos URCA et illustration du projet
+├── assets/                            # Logos URCA et illustration du projet
+├── exploration/                       # Versions d’origine des algorithmes (ne plus modifier)
 └── src/
-    ├── algo1/         # Différences finies, Crank-Nicolson
-    ├── algo2/         # Éléments finis P1
-    ├── algo3/         # PINN avec ScimBa
-    ├── codecarbon/    # Mesures avec CodeCarbon
-    ├── jouelprofiler/ # Mesures avec Joule Profiler
-    └── front/         # Présentation des résultats
+    ├── algos/                         # Projet uv
+    │   ├── pyproject.toml
+    │   ├── fisher_kpp/
+    │   │   ├── params.py              # Paramètres communs du problème
+    │   │   ├── base.py                # Interface commune : setup() puis run()
+    │   │   ├── finite_differences.py  # Algo 1
+    │   │   ├── finite_elements.py     # Algo 2
+    │   │   ├── pinn/                  # Algo 3
+    │   │   └── cli.py                 # Commande fisher-kpp
+    │   └── tests/
+    └── front/                         # Présentation des résultats
+```
+
+### Lancer un algorithme
+
+```bash
+cd src/algos
+uv run fisher-kpp list
+uv run fisher-kpp run fd-lu --n 128 --nt 400
+uv run fisher-kpp run pinn-train --config petit --epochs 200
+uv run pytest
+```
+
+Chaque algorithme sépare la préparation du calcul à mesurer :
+
+```python
+from fisher_kpp.finite_differences import FiniteDifferences  # avant numpy et torch (limite de 4 threads)
+
+algorithm = FiniteDifferences(n=128, nt=400, method="lu")
+algorithm.setup()  # hors mesure
+algorithm.run()    # à mesurer ; peut être répété
 ```
 
 ## Outils de mesure
@@ -104,7 +130,7 @@ Un premier calcul avec le schéma convenu donne une tumeur réaliste :
 ## Points ouverts
 
 - Configurations à lancer : les 9 combinaisons $n \times n_t$, ou seulement les 3 couples (32, 100), (64, 200), (128, 400) ?
-- Le dossier `src/jouelprofiler` porte une faute de frappe (joule).
+- Le dossier `exploration/jouelprofiler` porte une faute de frappe (joule).
 
 ## Licence
 
