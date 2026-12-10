@@ -5,9 +5,24 @@
  * pas le front, mais stricts sur ce que l'UI lit réellement.
  */
 import { z } from 'zod';
+import { ContractError } from './errors';
 import type { EquivalentsFile, FieldsFile, ResultsFile, TrainingFile } from './types';
 
 const num = z.number().refine(Number.isFinite, 'nombre fini attendu');
+
+/**
+ * Tableau de nombres validé par une simple boucle, sans copie : les champs
+ * (fields.json) font ~200 000 valeurs et z.array(z.number()) recopierait
+ * chacune (et allouerait une entrée par élément) pour un résultat identique.
+ */
+const numberArray = z.custom<number[]>(
+  (v) => {
+    if (!Array.isArray(v)) return false;
+    for (let i = 0; i < v.length; i++) if (typeof v[i] !== 'number') return false;
+    return true;
+  },
+  { message: 'tableau de nombres attendu' },
+);
 
 const stat = z.looseObject({
   median: num,
@@ -175,7 +190,7 @@ export const fieldsSchema = z.looseObject({
       role: z.enum(['reference', 'run']),
       size: z.number().int().min(2),
       errorL2Rel: num.optional(),
-      frames: z.array(z.looseObject({ t: num, max: num, data: z.array(z.number()) })),
+      frames: z.array(z.looseObject({ t: num, max: num, data: numberArray })),
     }),
   ),
 });
@@ -221,18 +236,6 @@ export const equivalentsSchema = z.looseObject({
   ),
 });
 
-/** Erreur de contrat : liste lisible des chemins fautifs (affichée en mono). */
-export class ContractError extends Error {
-  readonly issues: string[];
-  readonly file: string;
-  constructor(file: string, issues: string[]) {
-    super(`Le fichier ${file} ne respecte pas le contrat de données.`);
-    this.name = 'ContractError';
-    this.file = file;
-    this.issues = issues;
-  }
-}
-
 function parseWith<T>(schema: z.ZodType, file: string, raw: unknown): T {
   const res = schema.safeParse(raw);
   if (!res.success) {
@@ -249,3 +252,5 @@ export const parseFields = (raw: unknown, file = 'fields.json') => parseWith<Fie
 export const parseTraining = (raw: unknown, file = 'training.json') => parseWith<TrainingFile>(trainingSchema, file, raw);
 export const parseEquivalents = (raw: unknown, file = 'equivalents.json') =>
   parseWith<EquivalentsFile>(equivalentsSchema, file, raw);
+
+export { ContractError };

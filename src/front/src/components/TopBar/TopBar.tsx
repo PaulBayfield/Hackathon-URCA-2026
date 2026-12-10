@@ -21,7 +21,7 @@ export function TopBar() {
       <div className={`u-wrap ${styles.inner}`}>
         <NavLink to="/" className={styles.logo} aria-label={`${SITE_NAME}, accueil`}>
           <span className={styles.plate}>
-            <img src="/assets/URCA_original.png" alt="Université de Reims Champagne-Ardenne" height={38} />
+            <img src="/assets/urca-logo.webp" alt="Université de Reims Champagne-Ardenne" height={38} />
           </span>
           <span className={styles.words}>
             <b>{SITE_NAME}</b>
