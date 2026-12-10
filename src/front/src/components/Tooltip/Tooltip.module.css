@@ -1,0 +1,34 @@
+.anchor { display: inline-block; }
+.anchorBlock { display: block; }
+
+/* Bulle papier (§6) : 3 px d'encre, ombre dure 3 px, Atkinson 15 px. */
+.bubble {
+  position: fixed;
+  z-index: var(--z-tooltip);
+  max-width: min(320px, calc(100vw - 16px));
+  padding: 8px 12px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: var(--shadow-1);
+  color: var(--ink);
+  font-family: var(--f-text);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+/* Ligne « d'où vient ce chiffre » : <small> dans le contenu. */
+.bubble small {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--fs-small);
+  color: var(--ink-soft);
+}
+
+.chart {
+  position: absolute;
+  white-space: nowrap;
+}
+.chart[data-align='above'] { transform: translate(-50%, calc(-100% - 12px)); }
+.chart[data-align='right'] { transform: translate(14px, -50%); }

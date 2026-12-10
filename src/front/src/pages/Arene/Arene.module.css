@@ -1,0 +1,202 @@
+.page {
+  position: relative;
+}
+
+/* ---- En-tête ------------------------------------------------------------ */
+.hero {
+  position: relative;
+  padding: 56px 0 72px;
+}
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 40px;
+  align-items: center;
+}
+.heroText {
+  display: grid;
+  gap: 26px;
+  justify-items: start;
+}
+.heroText h1 {
+  max-width: 9.5em;
+}
+.heroActions {
+  display: flex;
+  align-items: center;
+  gap: 18px 28px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.toc a {
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform var(--d-press) var(--ease-out), background-color var(--d-small) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .toc a:hover {
+    background: var(--sun);
+    transform: translateY(-2px);
+  }
+}
+.heroFine {
+  font-size: var(--fs-small);
+  color: var(--ink-soft);
+  max-width: 44ch;
+}
+
+/* Scène : une note calculée (en haut, dans le flux), puis la troupe en rang
+   horizontal avec de vrais espaces : DF, EF, la machine, PINN. */
+.stage {
+  position: relative;
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+}
+.stageTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 0;
+  justify-content: flex-end;
+}
+.stageNote {
+  max-width: 330px;
+  justify-self: center;
+  text-align: center;
+  white-space: normal;
+}
+.stageBubble {
+  max-width: 240px;
+  margin-top: 6px;
+}
+.stageBubble > div {
+  font-size: 1.0625rem;
+  padding: 10px 14px;
+}
+.cast {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 18px;
+  padding-bottom: 14px;
+}
+.stageChar,
+.stageMachine {
+  position: relative;
+  z-index: 2;
+  flex: none;
+}
+.stageMachine {
+  margin-inline: 6px 10px;
+}
+.machineFlame {
+  position: absolute;
+  right: 18px;
+  top: -6px;
+  z-index: 3;
+}
+.breathe {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  animation: hero-breathe 2.4s var(--ease-io) infinite;
+}
+.breathe > svg {
+  display: block;
+}
+@keyframes hero-breathe {
+  0%, 100% { transform: scale(1, 1) translateY(0); }
+  40% { transform: scale(0.97, 1.05) translateY(-5px); }
+  70% { transform: scale(1.03, 0.97) translateY(0); }
+}
+.ground {
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  bottom: 4px;
+  height: 14px;
+  border-radius: 99px;
+  background: var(--ink);
+  opacity: 0.12;
+  z-index: 1;
+}
+
+/* ---- Sections ----------------------------------------------------------- */
+.section {
+  position: relative;
+  padding-top: var(--pad-top, 88px);
+  padding-bottom: calc(var(--edge-h) + 72px);
+  scroll-margin-top: 78px;
+}
+.section:not([data-next]) {
+  padding-bottom: 96px;
+}
+.sectionHead {
+  display: grid;
+  gap: 20px 48px;
+  margin-bottom: 44px;
+}
+.sectionHead[data-aside] {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+}
+.sectionTitle {
+  display: grid;
+  gap: 16px;
+}
+.sectionLede {
+  font-size: var(--fs-lede);
+  max-width: 34em;
+}
+.sectionAside {
+  justify-self: end;
+}
+
+@media (max-width: 1100px) {
+  .heroGrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .cast { gap: 10px; }
+  .stageMachine { margin-inline: 0; }
+}
+@media (max-width: 900px) {
+  .hero { padding: 32px 0 40px; }
+  .heroGrid { grid-template-columns: 1fr; gap: 12px; }
+  .stage { max-width: 440px; width: 100%; justify-self: center; }
+  .stageTop { min-height: 0; justify-content: center; }
+  .stageNote { max-width: 300px; }
+  .cast { gap: 6px; }
+  .sectionHead[data-aside] { grid-template-columns: 1fr; }
+  .sectionAside { justify-self: start; }
+  .section { padding-top: 56px; padding-bottom: calc(var(--edge-h) + 40px); scroll-margin-top: 70px; }
+  .section:not([data-next]) { padding-bottom: 72px; }
+  .sectionHead { margin-bottom: 28px; }
+}
+
+/* Téléphone : la troupe qui respire passe juste sous le titre (premier écran
+   vivant), les raccourcis de section deviennent une bande qui défile. */
+@media (max-width: 700px) {
+  .heroText { display: contents; }
+  .heroText h1 { order: -2; }
+  .stage { order: -1; margin: 4px auto 10px; }
+  .heroGrid { gap: 18px; justify-items: start; }
+  .heroGrid > .stage { justify-self: center; }
+  .toc {
+    order: 2;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: calc(100% + 32px);
+    margin-inline: -16px;
+    padding: 4px 16px 10px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .toc::-webkit-scrollbar { display: none; }
+  .toc a { flex: none; scroll-snap-align: start; }
+  .heroFine { order: 3; }
+}

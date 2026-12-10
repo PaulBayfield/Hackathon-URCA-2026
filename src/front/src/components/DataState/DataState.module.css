@@ -1,0 +1,66 @@
+/* Squelette : axes en tirets, personnage qui réfléchit. */
+.skeleton {
+  position: relative;
+  width: 100%;
+  min-height: 160px;
+}
+.axisX,
+.axisY {
+  position: absolute;
+  border: 0 dashed rgb(74 63 92 / 0.3);
+}
+.axisX { left: 0; right: 0; bottom: 0; border-top-width: 3px; }
+.axisY { left: 0; top: 0; bottom: 0; border-left-width: 3px; }
+.thinker {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.thinkBubble { white-space: nowrap; }
+
+.empty {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 18px 0;
+}
+.emptyBubble {
+  max-width: 34em;
+  font-size: var(--fs-hand);
+}
+
+.inline { padding: 16px 20px; max-width: 40em; }
+.inlineTitle { font-weight: 700; }
+.retry { margin-top: 10px; }
+.issues {
+  margin: 8px 0 0;
+  padding-left: 1.2em;
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.screen {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  padding: 64px 0;
+}
+.screenGrid {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+.screenText { display: grid; gap: 22px; }
+.issuesCard { padding: 16px 20px; max-width: 46em; }
+.file { font-weight: 700; overflow-wrap: anywhere; }
+.actions { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
+@media (max-width: 900px) {
+  .screenGrid { grid-template-columns: 1fr; gap: 24px; }
+}

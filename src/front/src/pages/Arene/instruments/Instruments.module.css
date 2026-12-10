@@ -1,0 +1,177 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 40px 56px;
+  align-items: start;
+}
+.fig {
+  margin: 0;
+  min-width: 0;
+}
+.caption {
+  margin-top: 12px;
+  font-size: var(--fs-small);
+  color: var(--ink-soft);
+}
+.scatterWrap {
+  position: relative;
+}
+.svg {
+  overflow: visible;
+  user-select: none;
+}
+.plot {
+  fill: var(--paper);
+  fill-opacity: 0.35;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.grid {
+  stroke: var(--ink);
+  stroke-opacity: 0.16;
+  stroke-width: 2;
+  stroke-dasharray: 1 6;
+  stroke-linecap: round;
+}
+.tick {
+  font-family: var(--f-text);
+  font-size: 15px;
+  fill: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.axisLabel {
+  font-family: var(--f-text);
+  font-size: 15px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+.band {
+  fill: var(--paper);
+  stroke: none;
+}
+.band[data-k='25'] { fill-opacity: 0.25; }
+.band[data-k='10'] { fill-opacity: 0.5; }
+.diag {
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-dasharray: 10 8;
+  stroke-linecap: round;
+}
+.pt {
+  cursor: pointer;
+  transition: opacity var(--d-press) var(--ease-out);
+}
+.pt[data-dim] { opacity: 0.35; }
+.cur {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-dasharray: 4 4;
+}
+.brush {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 6;
+}
+.annot {
+  position: absolute;
+  left: 92px;
+  top: 58px;
+  max-width: 300px;
+  white-space: normal;
+  pointer-events: none;
+}
+.reset {
+  position: absolute;
+  right: 20px;
+  top: 52px;
+  font-size: var(--fs-small);
+}
+.tip {
+  display: grid;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.side {
+  display: grid;
+  gap: 26px;
+  min-width: 0;
+}
+.duel {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+}
+.duelist {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  max-width: 220px;
+}
+.duelist[data-right] {
+  justify-items: end;
+  text-align: right;
+  margin-top: 26px;
+}
+.duelBubble {
+  font-size: 0.9375rem !important;
+}
+.verdict {
+  display: grid;
+  gap: 4px;
+}
+.big {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: none;
+}
+.bigLead,
+.bigUnit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 1.1875rem;
+}
+.small {
+  font-size: var(--fs-small);
+  color: var(--ink-soft);
+}
+.strip svg {
+  overflow: visible;
+}
+.median {
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.stripNotes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  align-items: baseline;
+}
+.stripNote {
+  white-space: normal;
+  max-width: 34ch;
+}
+.text {
+  display: grid;
+  gap: 12px;
+  font-size: 1rem;
+}
+.none {
+  color: var(--ink-soft);
+}
+
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .annot { left: 66px; top: 48px; max-width: 170px; }
+  .duelist[data-right] { margin-top: 40px; }
+}

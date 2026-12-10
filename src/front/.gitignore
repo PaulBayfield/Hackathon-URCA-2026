@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.vite/
+*.log
+__pycache__/
+test-results/
+playwright-report/
+.shots/
+*.tsbuildinfo

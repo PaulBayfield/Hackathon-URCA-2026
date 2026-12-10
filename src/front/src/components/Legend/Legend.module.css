@@ -1,0 +1,34 @@
+.mark { display: inline-block; vertical-align: -3px; flex: none; }
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-small);
+  color: var(--ink-soft);
+}
+.legend li { display: inline-flex; align-items: center; gap: 8px; }
+.hint { color: var(--ink-soft); }
+.swatch {
+  display: inline-block;
+  width: 34px;
+  height: 18px;
+  border: 2.5px solid var(--ink);
+  border-radius: 6px;
+}
+
+.field { display: grid; gap: 6px; min-width: 180px; font-size: var(--fs-small); color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.fieldLabel { font-weight: 700; color: var(--ink); }
+.ramp { position: relative; height: 16px; border: 3px solid var(--ink); border-radius: 8px; }
+.tick { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--ink); transform: translateX(-1px); }
+.scale { position: relative; display: flex; justify-content: space-between; }
+.tickLabel { position: absolute; transform: translateX(-50%); }
+
+.field[data-vertical] { grid-template-columns: auto 16px auto; min-width: 0; height: 180px; align-items: stretch; }
+.field[data-vertical] .ramp { height: auto; width: 16px; }
+.field[data-vertical] .tick { left: 0; right: 0; width: auto; height: 2px; top: auto; }
+.field[data-vertical] .scale { flex-direction: column-reverse; }
+.field[data-vertical] .tickLabel { transform: translateY(50%); }

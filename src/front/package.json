@@ -1,0 +1,48 @@
+{
+  "name": "deux-chaleurs",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Front du Hackathon URCA 2026 : empreinte carbone de la simulation d'une tumeur (Fisher-KPP).",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b --noEmit",
+    "preview": "vite preview",
+    "mock": "node scripts/gen-mock.mjs",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "5.3.0",
+    "@fontsource-variable/bricolage-grotesque": "5.3.0",
+    "@fontsource-variable/shantell-sans": "5.3.0",
+    "d3-array": "3.2.4",
+    "d3-contour": "4.0.2",
+    "d3-format": "3.1.0",
+    "d3-interpolate": "3.0.1",
+    "d3-scale": "4.0.2",
+    "d3-shape": "3.2.0",
+    "katex": "0.19.1",
+    "lenis": "1.3.28",
+    "motion": "14.14.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router": "8.5.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/d3-array": "3.2.2",
+    "@types/d3-contour": "3.0.6",
+    "@types/d3-format": "3.0.4",
+    "@types/d3-interpolate": "3.0.4",
+    "@types/d3-scale": "4.0.9",
+    "@types/d3-shape": "3.2.0",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "typescript": "7.0.2",
+    "vite": "8.3.8",
+    "vitest": "5.1.1"
+  }
+}

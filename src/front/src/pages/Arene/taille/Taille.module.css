@@ -1,0 +1,74 @@
+.card {
+  display: grid;
+  gap: 16px;
+}
+.wrap {
+  position: relative;
+  min-width: 0;
+}
+.svg {
+  overflow: visible;
+}
+.grid {
+  stroke: var(--ink);
+  stroke-opacity: 0.16;
+  stroke-width: 2;
+  stroke-dasharray: 1 6;
+  stroke-linecap: round;
+}
+.tick {
+  font-family: var(--f-text);
+  font-size: 15px;
+  fill: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.axisLabel {
+  font-family: var(--f-text);
+  font-size: 15px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+.slopeNote {
+  position: absolute;
+  margin-top: -1.2em;
+  display: grid;
+  line-height: 1.1;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.slopeName {
+  font-weight: 700;
+  font-size: var(--fs-small);
+}
+.slopeHand {
+  font-family: var(--f-hand);
+  font-weight: 700;
+  font-size: 1.125rem;
+  transform: rotate(-3deg);
+  transform-origin: left center;
+}
+.legend {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.legendLabel {
+  font-weight: 700;
+  font-size: var(--fs-small);
+}
+.tip {
+  display: grid;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.foot {
+  font-size: var(--fs-small);
+  color: var(--ink-soft);
+}

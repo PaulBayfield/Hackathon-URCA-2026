@@ -1,0 +1,103 @@
+.bar {
+  position: relative;
+  z-index: var(--z-topbar);
+  background: var(--tissue);
+}
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 84px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.plate {
+  display: block;
+  background: var(--white);
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  padding: 4px 8px;
+  box-shadow: var(--shadow-1);
+  transform: rotate(-2deg);
+}
+.plate img {
+  height: 38px;
+  width: auto;
+}
+.words b {
+  display: block;
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 1.375rem;
+  line-height: 1;
+  font-variation-settings: 'wdth' 85;
+}
+.words small {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+  margin-top: 3px;
+}
+.tabs {
+  display: flex;
+  gap: 14px;
+  margin-left: auto;
+}
+.tabWrap { display: block; }
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: var(--r-tab);
+  padding: 8px 16px 8px 10px;
+  box-shadow: var(--shadow-1);
+  transition: transform 0.16s var(--ease-out), box-shadow 0.16s var(--ease-out), background-color 0.2s var(--ease-out);
+}
+.tab[data-on] { background: var(--sun); }
+@media (hover: hover) and (pointer: fine) {
+  .tab:not([data-on]):hover {
+    transform: translate(-2px, -2px) rotate(1.5deg);
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+}
+.tab:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+.picto { flex: none; }
+
+@media (max-width: 900px) {
+  .inner {
+    height: auto;
+    padding-top: 14px;
+    padding-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .plate img { height: 28px; }
+  .words b { font-size: 1.125rem; }
+  .words small { font-size: 0.875rem; }
+  .tabs {
+    margin-left: 0;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .tab {
+    justify-content: center;
+    font-size: 0.9375rem;
+    padding: 6px 6px;
+    gap: 6px;
+  }
+  .picto { width: 20px; height: 20px; }
+}

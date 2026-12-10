@@ -1,0 +1,15 @@
+/*
+ * Chiffres du texte courant : Atkinson Hyperlegible Next barre ses zéros
+ * (« 100 mWh », « 2026 ») sans variante pour les retirer, ce qui donne un air
+ * de terminal à tous les nombres. On emprunte donc les seuls chiffres 0-9 à
+ * Bricolage Grotesque (même famille que les grands nombres), en tête de --f-text.
+ */
+@font-face {
+  font-family: 'Texte Chiffres';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  src: url('../../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2') format('woff2-variations');
+  unicode-range: U+0030-0039;
+}

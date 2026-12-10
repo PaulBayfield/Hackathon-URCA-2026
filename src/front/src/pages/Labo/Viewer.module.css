@@ -1,0 +1,353 @@
+.viewer {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.tabs {
+  align-self: flex-start;
+}
+
+.patch {
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+.stage {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
+}
+.stage[data-view='profil'] {
+  background: var(--paper);
+}
+.pane {
+  position: absolute;
+  inset: 0;
+}
+.pane > div {
+  width: 100%;
+  height: 100%;
+}
+
+.paneNote {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 28px;
+  text-align: center;
+  background: var(--paper);
+}
+.paneDim {
+  position: absolute;
+  inset: 0;
+  opacity: 0.28;
+  filter: saturate(0.6);
+  pointer-events: none;
+}
+.paneDim > canvas {
+  width: 100%;
+  height: 100%;
+}
+.paneNote > :not(.paneDim) {
+  position: relative;
+}
+.paneHand {
+  white-space: normal;
+  max-width: 15em;
+  margin-top: 12px;
+}
+.paneNote p {
+  max-width: 22em;
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+
+.thinking {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background-image: var(--hatch-ink);
+}
+
+/* ---- Volet A | B ---- */
+.sideChip {
+  position: absolute;
+  top: 14px;
+  z-index: 2;
+  min-width: 36px;
+  text-align: center;
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  line-height: 1;
+  padding: 6px 10px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: var(--r-chip);
+  box-shadow: var(--shadow-1);
+  transition: opacity 0.2s var(--ease-out);
+  pointer-events: none;
+}
+.sideChip[data-side='a'] { left: 14px; }
+.sideChip[data-side='b'] { right: 14px; }
+
+.handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 3;
+  width: 44px;
+  margin-left: -22px;
+  cursor: ew-resize;
+  touch-action: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 16px;
+}
+.handle::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 19px;
+  width: 6px;
+  background: var(--ink);
+}
+.knob {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 40px;
+  border-radius: 20px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow-1);
+  color: var(--ink);
+  transition: transform var(--d-press) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .handle:hover .knob { transform: scale(1.06); }
+}
+
+/* ---- Sous le patch ---- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+.under {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 560px;
+}
+.caption {
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  color: var(--ink);
+  max-width: 36em;
+}
+.notes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--fs-small);
+  color: var(--ink-soft);
+  max-width: 560px;
+}
+
+/* ---- Scrubber ---- */
+.scrub {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.play {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin-top: -6px;
+  background: var(--sun);
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: var(--shadow-1);
+  cursor: pointer;
+  color: var(--ink);
+  transition: transform var(--d-press) var(--ease-out), box-shadow var(--d-press) var(--ease-out);
+}
+.play:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .play:not(:disabled):hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-2); }
+}
+.play:disabled { opacity: 0.5; cursor: not-allowed; }
+.scrubCol {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.track {
+  position: relative;
+  height: 34px;
+  cursor: pointer;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+}
+.track[aria-disabled] { cursor: not-allowed; opacity: 0.6; }
+.trackBody {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 7px;
+  height: 20px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.kymo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: auto;
+}
+.trackOut {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background-color: var(--paper);
+  background-image: var(--hatch-ink);
+}
+.tick {
+  position: absolute;
+  top: 0;
+  width: 3px;
+  height: 7px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+.tick[data-b] { background: var(--ink-soft); height: 5px; }
+.thumb {
+  position: absolute;
+  top: 50%;
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding-bottom: 3px;
+}
+.thumb i {
+  display: block;
+  width: 4px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+.track:focus-visible .thumb { background: var(--sun); }
+.scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-small);
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.tNow {
+  color: var(--ink);
+  font-weight: 700;
+}
+.auto {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+/* ---- Profil ---- */
+.profile {
+  width: 100%;
+  height: 100%;
+}
+.pGrid {
+  stroke: var(--ink);
+  stroke-opacity: 0.16;
+  stroke-width: 2;
+  stroke-dasharray: 2 7;
+  stroke-linecap: round;
+}
+.pTick {
+  font-family: var(--f-text);
+  font-size: 15px;
+  fill: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.pTitle {
+  font-family: var(--f-text);
+  font-weight: 700;
+  font-size: 17px;
+  fill: var(--ink);
+}
+.pArea {
+  fill: var(--cell-half);
+  fill-opacity: 0.4;
+}
+.pRef {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-dasharray: 3 7;
+  stroke-linecap: round;
+}
+.pIso {
+  stroke: var(--tumour-deep);
+  stroke-width: 2.5;
+  stroke-dasharray: 10 8;
+  stroke-linecap: round;
+}
+.pNote {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  white-space: normal;
+  line-height: 1.15;
+}
+.pLegend text {
+  font-family: var(--f-text);
+  font-size: 15px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+@media (max-width: 900px) {
+  .patch { max-width: none; }
+  .under, .notes { max-width: none; }
+}

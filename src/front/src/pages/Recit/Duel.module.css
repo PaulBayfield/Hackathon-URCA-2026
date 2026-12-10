@@ -1,0 +1,184 @@
+.section {
+  padding-top: 70px;
+}
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 48px;
+  align-items: end;
+}
+.h2 {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: var(--fs-h2);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'wdth' 85, 'opsz' 72;
+  margin: 0;
+}
+.lede {
+  margin: 0;
+}
+
+.arena {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 64px;
+}
+.lane {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.machineSlot {
+  position: relative;
+  width: 230px;
+}
+.machineSlot > div:not(.puffAnchor) {
+  width: 100% !important;
+}
+.puffAnchor {
+  position: absolute;
+  left: 50%;
+  top: 14%;
+  width: 2px;
+  height: 2px;
+}
+.laneNote {
+  position: absolute;
+  left: calc(100% + 6px);
+  top: 36%;
+  width: 13em;
+  text-align: left;
+}
+.laneName {
+  margin: 18px 0 0;
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: var(--fs-h3);
+  font-variation-settings: 'wdth' 90;
+}
+.laneNum {
+  margin: 8px 0 0;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.laneNum small {
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+.laneTime {
+  margin: 4px 0 0;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.stampSlot {
+  min-height: 52px;
+  margin-top: 14px;
+  display: grid;
+  place-items: center;
+}
+
+.verdict {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 14px;
+  margin-top: 30px;
+}
+.big {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
+  line-height: 1.2;
+  font-variation-settings: 'wdth' 90;
+}
+.ratioTag {
+  display: inline-block;
+  font-style: normal;
+  background: var(--tumour);
+  color: var(--white);
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: var(--shadow-1);
+  padding: 2px 12px;
+  margin: 0 10px;
+}
+.facts {
+  margin: 0;
+  max-width: 44em;
+  color: var(--ink-soft);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+@media (max-width: 1100px) {
+  .laneNote {
+    position: static;
+    margin-top: 8px;
+    width: auto;
+    text-align: center;
+  }
+}
+
+@media (max-width: 900px) {
+  .head {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .arena {
+    gap: 14px;
+    margin-top: 40px;
+  }
+  .machineSlot {
+    width: min(150px, 100%);
+  }
+  .laneName {
+    font-size: 1.125rem;
+  }
+  .laneNum :global(.u-num-xl) {
+    font-size: 2rem;
+  }
+  .laneNote {
+    font-size: 0.9375rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .arena {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .lane {
+    min-width: 0;
+  }
+  .machineSlot {
+    width: min(150px, 40vw);
+  }
+  .laneNote {
+    position: static;
+    display: block;
+    width: auto;
+    max-width: 100%;
+    margin: 10px auto 0;
+    text-align: center;
+    white-space: normal;
+  }
+  .stampSlot {
+    max-width: 100%;
+    min-width: 0;
+  }
+  .stampSlot > * {
+    max-width: 100%;
+    white-space: normal;
+  }
+}

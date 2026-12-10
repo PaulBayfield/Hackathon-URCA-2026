@@ -1,0 +1,84 @@
+.stamp {
+  display: inline-block;
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  line-height: 1.1;
+  font-variation-settings: 'wdth' 85;
+  font-variant-numeric: tabular-nums;
+  border: 3px solid currentColor;
+  border-radius: 12px;
+  padding: 6px 12px;
+  background: rgb(255 255 255 / 0.55);
+  white-space: nowrap;
+  text-align: center;
+  transform: rotate(-5deg);
+}
+.stamp[data-state='ok'],
+.stamp[data-state='ref'] { color: var(--ef-deep); }
+.stamp[data-state='fail'] { color: var(--tumour-deep); }
+.stamp[data-size='sm'] { font-size: 1rem; padding: 3px 9px; border-radius: 10px; }
+.word { display: block; }
+.detail {
+  display: block;
+  margin-top: 1px;
+  font-family: var(--f-text);
+  font-weight: 700;
+  font-size: 0.875rem;
+  font-variation-settings: normal;
+  letter-spacing: 0;
+}
+.warn { display: block; font-family: var(--f-text); font-size: var(--fs-small); }
+
+.gauge { width: 100%; max-width: 320px; }
+.ruler {
+  position: relative;
+  height: 30px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+}
+.tick {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 8px;
+  margin-left: -1px;
+  background: var(--ink);
+}
+.tick[data-major] { height: 13px; }
+.limit {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 4px;
+  margin-left: -2px;
+  background: var(--tumour-deep);
+}
+.cursor {
+  position: absolute;
+  bottom: -2px;
+  width: 0;
+  height: 0;
+  margin-left: -9px;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  border-bottom: 15px solid var(--ink);
+  transition: left var(--d-data) var(--ease-out);
+}
+.gauge[data-state='fail'] .ruler { background-image: var(--hatch-ink); }
+.scale {
+  position: relative;
+  height: 22px;
+  margin-top: 4px;
+  font-size: var(--fs-small);
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.limitLabel {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  color: var(--tumour-deep);
+  font-weight: 700;
+}

@@ -1,0 +1,19 @@
+.main {
+  position: relative;
+  min-height: 60dvh;
+}
+
+.skip {
+  position: fixed;
+  top: var(--s-2);
+  left: var(--s-2);
+  z-index: calc(var(--z-loader) + 1);
+  padding: 8px 14px;
+  background: var(--sun);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+.skip:focus { transform: none; }

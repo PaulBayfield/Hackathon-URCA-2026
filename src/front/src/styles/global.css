@@ -1,0 +1,328 @@
+@import './tokens.css';
+@import './legacy.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--f-text);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+#root {
+  position: relative;
+  z-index: var(--z-content);
+  isolation: isolate;
+}
+
+section,
+header,
+footer {
+  overflow-x: clip;
+}
+
+/* Titres : Bricolage 800, toujours. Casse de phrase. */
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 800;
+  text-wrap: balance;
+  color: var(--ink);
+}
+h1 {
+  font-size: var(--fs-h2);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'wdth' 85, 'opsz' 72;
+}
+h2 {
+  font-size: var(--fs-h2);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'wdth' 85, 'opsz' 72;
+}
+h3 {
+  font-size: var(--fs-h3);
+  line-height: 1.05;
+  font-variation-settings: 'wdth' 90;
+}
+h4 {
+  font-size: 1.25rem;
+  line-height: 1.1;
+  font-variation-settings: 'wdth' 90;
+}
+
+p {
+  margin: 0;
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--tumour);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+img,
+canvas,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+/* Focus : 3 px en tirets d'encre, visible sur tous les aplats (§5.8). */
+:focus-visible {
+  outline: 3px dashed var(--ink);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--sun);
+  color: var(--ink);
+}
+
+code {
+  font-family: var(--f-text);
+  font-weight: 700;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 0 6px;
+}
+
+/* ---- Utilitaires partagés (préfixe u-) ---------------------------------- */
+
+/* Conteneur : max 1320 px, 40 px de marge (16 px ≤ 900 px). */
+.u-wrap {
+  width: 100%;
+  max-width: calc(var(--wrap-max) + 2 * var(--wrap-pad));
+  margin-inline: auto;
+  padding-inline: var(--wrap-pad);
+}
+
+/* Nombres d'axes, de tableaux, de phrases : Atkinson tabulaire, jamais mono. */
+.u-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Grand nombre : Bricolage 800 étroit, tabulaire. Unité en <small>. */
+.u-num-big {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: var(--fs-num);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  font-variation-settings: 'wdth' 80;
+}
+.u-num-big small {
+  font-family: var(--f-text);
+  font-weight: 700;
+  font-size: var(--fs-small);
+  margin-left: 4px;
+}
+.u-num-xl {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: var(--fs-num-xl);
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+  font-variation-settings: 'wdth' 80, 'opsz' 96;
+}
+
+/* Grand titre de héros */
+.u-hero-title {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: var(--fs-hero);
+  line-height: 0.92;
+  letter-spacing: -0.018em;
+  font-variation-settings: 'wdth' 92, 'opsz' 96;
+}
+
+.u-lede {
+  font-size: var(--fs-lede);
+  line-height: 1.5;
+  max-width: 30em;
+}
+
+.u-small {
+  font-size: var(--fs-small);
+  color: var(--ink-soft);
+}
+
+/* Écriture manuscrite : bulles, notes, annotations UNIQUEMENT (§3.3). */
+.u-hand {
+  font-family: var(--f-hand);
+  font-weight: 700;
+  font-size: var(--fs-hand);
+  line-height: 1.2;
+}
+
+/* Aplats de section (un aplat = une section). Le grain va sur les aplats colorés. */
+.u-field-paper { background: var(--paper); }
+.u-field-tissue { background: var(--tissue); }
+.u-field-sun { background: var(--sun); }
+.u-field-sky { background: var(--sky); }
+.u-field-mint { background: var(--mint); }
+.u-field-ink { background: var(--ink); color: var(--paper); }
+
+/* Grain papier statique ~5 %, aplats colorés seulement (jamais paper ni graphiques). */
+.u-grain {
+  position: relative;
+  isolation: isolate;
+}
+.u-grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .35 0 0 0 0 .3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Section avec bord ondulé en bas : laisse la place de la vague (60 px). */
+.u-section {
+  position: relative;
+  padding-bottom: calc(var(--edge-h) + var(--s-8));
+}
+
+/* Puce papier et étiquette pilule (§6) */
+.u-chip {
+  display: inline-block;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: var(--r-chip);
+  padding: 3px 10px;
+  box-shadow: var(--shadow-1);
+  font-weight: 700;
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+}
+.u-tag {
+  display: inline-block;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  border: 2.5px solid var(--ink);
+  border-radius: var(--r-tag);
+  padding: 3px 12px;
+  background: var(--paper);
+}
+.u-tag[data-good] { background: var(--mint); }
+
+/* Lien d'action secondaire : souligné de 3 px rouge, décalé de 5 px. */
+.u-link {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--tumour);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Hachures d'un élément recalé (encre 15 %) */
+.u-hatched {
+  background-image: var(--hatch-ink);
+}
+
+/* Remplissage « variante optimisée » : hachures diagonales de la couleur --c */
+.u-stripes {
+  background: repeating-linear-gradient(-45deg, var(--c) 0 9px, color-mix(in srgb, var(--c) 55%, #fff) 9px 18px);
+}
+
+.u-sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Boucles d'ambiance partagées (personnages, machine, flammes) -------- */
+.u-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: u-blink 4.6s infinite;
+}
+@keyframes u-blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(0.1); }
+}
+.u-bob {
+  animation: u-bob 3.4s var(--ease-io) infinite;
+}
+@keyframes u-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes u-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes u-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px) rotate(-1.5deg); }
+  40% { transform: translateX(4px) rotate(1.5deg); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+.u-shake {
+  animation: u-shake 450ms var(--ease-io);
+}
+
+/* ---- Mouvement réduit (§5.9) : aucune boucle ---------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) *,
+  :root:not([data-motion='full']) *::before,
+  :root:not([data-motion='full']) *::after {
+    animation: none !important;
+    transition-duration: 150ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+:root[data-motion='reduced'] *,
+:root[data-motion='reduced'] *::before,
+:root[data-motion='reduced'] *::after {
+  animation: none !important;
+  transition-duration: 150ms !important;
+  scroll-behavior: auto !important;
+}

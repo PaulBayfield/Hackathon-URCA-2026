@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ça chauffe, docteur · Hackathon URCA 2026</title>
+    <meta name="description" content="Ce que coûte, en carbone, la simulation d'une tumeur cérébrale : trois méthodes numériques, deux instruments de mesure (CodeCarbon, Joule Profiler)." />
+    <meta name="theme-color" content="#FFD3DB" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/assets/URCA_original.png" as="image" />
+    <style>
+      /* Avant le JS : l'aplat tissu du chargement, pas de flash. */
+      html, body { background: #FFD3DB; color: #241A33; margin: 0; }
+    </style>
+  </head>
+  <body>
+    <noscript>Ce site a besoin de JavaScript pour afficher les mesures.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

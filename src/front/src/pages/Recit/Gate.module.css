@@ -1,0 +1,236 @@
+.gate {
+  position: relative;
+  height: 190vh;
+}
+.gate[data-reduced] {
+  height: auto;
+}
+.sticky {
+  position: sticky;
+  top: 0;
+  min-height: 100dvh;
+  display: grid;
+  align-items: center;
+  padding: 90px 0 calc(var(--edge-h) + 40px);
+  overflow: hidden;
+}
+.gate[data-reduced] .sticky {
+  position: relative;
+}
+.inner {
+  display: grid;
+  gap: 18px;
+}
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  column-gap: 48px;
+  align-items: end;
+}
+.title {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: var(--fs-h2);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  font-variation-settings: 'wdth' 85, 'opsz' 72;
+  margin: 0;
+}
+.lede {
+  margin: 0;
+}
+.allPass {
+  grid-column: 1 / -1;
+  margin: 10px 0 0;
+  font-weight: 700;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  margin-top: 40px;
+}
+
+/* Portillon : poteau d'encre + pancarte « 5 % » */
+.post {
+  position: absolute;
+  top: -10px;
+  bottom: 0;
+  width: 8px;
+  margin-left: -4px;
+  background: var(--ink);
+  border-radius: 4px;
+}
+.post::after {
+  content: '';
+  position: absolute;
+  left: -14px;
+  bottom: -6px;
+  width: 36px;
+  height: 10px;
+  border-radius: 6px;
+  background: var(--ink);
+}
+.sign {
+  position: absolute;
+  bottom: calc(100% - 6px);
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  white-space: nowrap;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: var(--shadow-1);
+  padding: 2px 12px;
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 1.5rem;
+  font-variation-settings: 'wdth' 85;
+  font-variant-numeric: tabular-nums;
+}
+
+.rowLabel {
+  position: absolute;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--ef-deep);
+}
+.rowLabelFail {
+  color: var(--tumour-deep);
+}
+.fallNote {
+  position: absolute;
+  max-width: 250px;
+  width: 250px;
+}
+
+.thumb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  will-change: transform;
+}
+.img {
+  position: relative;
+  aspect-ratio: 1;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  background: var(--cell-bg);
+  box-shadow: var(--shadow-1);
+}
+.img > :first-child {
+  border-radius: 13px;
+  overflow: hidden;
+}
+.tile {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+.hatch {
+  position: absolute;
+  inset: 0;
+  border-radius: 13px;
+  opacity: 0;
+  background: repeating-linear-gradient(-45deg, rgba(36, 26, 51, 0.32) 0 4px, transparent 4px 10px);
+  transition: opacity 0.4s var(--ease-out);
+  pointer-events: none;
+}
+.thumb[data-crossed]:not([data-valid]) .hatch {
+  opacity: 1;
+}
+.badge {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  line-height: 0;
+}
+.cap {
+  display: grid;
+  gap: 2px;
+  justify-items: start;
+}
+.capName {
+  font-family: var(--f-display);
+  font-size: 1.0625rem;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variation-settings: 'wdth' 88;
+  white-space: nowrap;
+}
+.capErr {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.nChip {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  padding: 0 6px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.stampSlot {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.excluded {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 900px) {
+  .gate {
+    height: auto;
+  }
+  .sticky {
+    position: relative;
+    min-height: 0;
+    padding-top: 40px;
+  }
+  .head {
+    grid-template-columns: 1fr;
+    row-gap: 14px;
+  }
+  .sign {
+    font-size: 1.125rem;
+  }
+  .capName {
+    font-size: 0.9375rem;
+  }
+}
+
+/* Le personnage de la méthode, posé sur son champ (le champ voilé derrière lui). */
+.img > div:first-child {
+  opacity: 0.5;
+}
+.who {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-bottom: 22%;
+  pointer-events: none;
+  z-index: 1;
+}
