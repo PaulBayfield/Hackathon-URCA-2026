@@ -34,6 +34,23 @@ algorithm.run()     # à mesurer
 
 Il faut importer `fisher_kpp` avant numpy et torch, sinon la limite de 4 threads ne marche pas.
 
+## Mesurer l'énergie
+
+`main.py` lance les 6 cas avec CodeCarbon et Joule Profiler, et écrit un CSV par outil dans `results/` pour l'UI.
+
+```bash
+uv run python main.py                                         # tous les cas, tous les outils
+uv run python main.py --tools codecarbon --cases fd-lu --repeat 20
+uv run python main.py --tools jouleprofiler --dry-run         # affiche les commandes sans les lancer
+```
+
+| Outil | Méthode | CSV |
+|---|---|---|
+| CodeCarbon | mesure `run()` dans le même processus ; sans RAPL (Windows), estime à partir du TDP | `results/codecarbon.csv` |
+| Joule Profiler | lance la CLI et garde la phase `__CALCUL__` → `__FIN__` ; Linux et RAPL seulement | `results/jouleprofiler.csv` |
+
+Les deux CSV partagent les colonnes `case`, `algo`, `duration_per_run_s`, `energy_per_run_kwh`, `status`, etc. Un outil indisponible est sauté. Pour les cas de moins de 0,2 s, augmenter `--repeat`, sinon la mesure est dominée par le bruit.
+
 ## Conclusion
 
 Les trois algorithmes étaient écrits chacun à leur façon. Ils sont maintenant dans un seul package, avec les mêmes paramètres et la même commande. Les tests vérifient qu'ils donnent exactement les mêmes résultats que les versions d'origine dans `exploration/`.
