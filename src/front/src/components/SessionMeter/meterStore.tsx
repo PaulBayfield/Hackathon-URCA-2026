@@ -3,9 +3,9 @@
  * consommée notre machine de mesure pour tout ce que la page a simulé ou
  * affiché depuis l'arrivée du visiteur. Persisté en sessionStorage.
  *
- *   const meter = useSessionMeter();
- *   meter.add('run:algo1-lu-n128-nt400', 'DF LU 128/400 ouvert', joules, { once: true });
- *   meter.add('sim:recit', 'Simulation du Récit', joulesParPas);   // s'accumule
+ *   const add = useMeterAdd();   // stable ; useSessionMeter() pour lire le total
+ *   add('run:algo1-lu-n128-nt400', 'DF LU 128/400 ouvert', joules, { once: true });
+ *   add('sim:recit', 'Simulation du Récit', joulesParPas);   // s'accumule
  *
  * Les ajouts à haute fréquence (pas de simulation) sont tamponnés et
  * publiés au plus toutes les 250 ms.
@@ -40,6 +40,11 @@ const KEY = 'dc:session-meter';
 const FLUSH_MS = 250;
 
 const Ctx = createContext<SessionMeterApi | null>(null);
+/**
+ * `add` seul, stable : les pages qui ne font qu'alimenter le compteur ne se
+ * re-rendent pas à chaque publication (toutes les 250 ms pendant une simulation).
+ */
+const AddCtx = createContext<SessionMeterApi['add'] | null>(null);
 
 export function SessionMeterProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<MeterState>(() => readJSON('session', KEY, { totalJ: 0, entries: [] }));
@@ -100,7 +105,18 @@ export function SessionMeterProvider({ children }: { children: ReactNode }) {
   const recent = useCallback((k = 5) => state.entries.slice(0, k), [state.entries]);
 
   const api = useMemo(() => ({ ...state, add, recent, reset }), [state, add, recent, reset]);
-  return <Ctx.Provider value={api}>{children}</Ctx.Provider>;
+  return (
+    <AddCtx.Provider value={add}>
+      <Ctx.Provider value={api}>{children}</Ctx.Provider>
+    </AddCtx.Provider>
+  );
+}
+
+/** `meter.add` stable, sans abonnement au total (préférer pour alimenter le compteur). */
+export function useMeterAdd(): SessionMeterApi['add'] {
+  const add = useContext(AddCtx);
+  if (!add) throw new Error('useMeterAdd doit être utilisé sous <SessionMeterProvider>.');
+  return add;
 }
 
 export function useSessionMeter(): SessionMeterApi {

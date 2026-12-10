@@ -17,7 +17,7 @@ import {
   type Run,
   type Tool,
 } from '../../data';
-import { AsyncGate, Button, ThinkingSkeleton, WaveEdge, useSessionMeter, useShell } from '../../components';
+import { AsyncGate, Button, ThinkingSkeleton, WaveEdge, useMeterAdd, useShell } from '../../components';
 import { runShortLabel } from '../../lib/algos';
 import { easeIO, easeOut, riseVariants, riseVariantsReduced } from '../../lib/motion';
 import { useReducedMotionPref } from '../../lib/motionPreference';
@@ -45,7 +45,7 @@ export default function LaboPage() {
   const mobile = useMediaQuery('(max-width: 900px)');
   const reduced = useReducedMotionPref();
   const { revealed } = useShell();
-  const meter = useSessionMeter();
+  const addToMeter = useMeterAdd();
 
   useEffect(() => {
     if (!sheetOpen) return;
@@ -62,7 +62,7 @@ export default function LaboPage() {
     for (const r of [a, b]) {
       if (!r) continue;
       const j = anyEnergyJ(r);
-      if (j != null) meter.add(`run:${r.id}`, `${runShortLabel(results, r)} ouvert dans le Labo`, j, { once: true });
+      if (j != null) addToMeter(`run:${r.id}`, `${runShortLabel(results, r)} ouvert dans le Labo`, j, { once: true });
     }
   }, [a, b, results]); // eslint-disable-line react-hooks/exhaustive-deps
 

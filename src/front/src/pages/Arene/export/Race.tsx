@@ -23,7 +23,7 @@ import {
   emberRateFromPower,
   flameScale,
   usePuffs,
-  useSessionMeter,
+  useMeterAdd,
 } from '../../../components';
 import {
   TOOL_LABEL,
@@ -95,7 +95,7 @@ export function Race({
   resetKey,
 }: RaceProps) {
   const reduced = useReducedMotionPref();
-  const meter = useSessionMeter();
+  const addToMeter = useMeterAdd();
   const root = useRef<HTMLDivElement>(null);
   const inView = useInView(root, { once: true, amount: 0.3 });
   const [phase, setPhase] = useState<Phase>('idle');
@@ -128,9 +128,9 @@ export function Race({
     setPhase('done');
     for (const l of lanes) {
       const j = anyEnergyJ(l.run);
-      if (j != null) meter.add(`run:${l.run.id}`, `Course · ${runShortLabel(results, l.run)}`, j, { once: true });
+      if (j != null) addToMeter(`run:${l.run.id}`, `Course · ${runShortLabel(results, l.run)}`, j, { once: true });
     }
-  }, [lanes, maxSeconds, meter, results]);
+  }, [lanes, maxSeconds, addToMeter, results]);
 
   const start = useCallback(() => {
     if (invalid) return;
