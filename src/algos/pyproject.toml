@@ -1,7 +1,39 @@
 [project]
-name = "algos"
+name = "fisher-kpp"
 version = "0.1.0"
-description = "Add your description here"
-readme = "README.md"
-requires-python = ">=3.14"
-dependencies = []
+description = "Fisher-KPP 2D : différences finies, éléments finis P1 et PINN"
+authors = [
+    { name = "Florian", email = "florian-army@hotmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "numpy>=2.5.5",
+    "scimba[torch]>=1.5.0",
+    "scipy>=1.18.1",
+    "torch>=2.9",
+]
+
+[project.scripts]
+fisher-kpp = "fisher_kpp.cli:main"
+
+[dependency-groups]
+dev = ["pytest"]
+
+[build-system]
+requires = ["uv_build>=0.12.13,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""  # le dossier fisher_kpp est à côté de ce fichier
+
+[tool.pytest.ini_options]
+pythonpath = ["../.."]  # racine du dépôt, pour que les tests trouvent exploration/
+
+# On mesure sur CPU, donc on prend la version de torch sans CUDA.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform != 'darwin'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
